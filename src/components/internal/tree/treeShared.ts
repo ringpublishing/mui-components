@@ -23,7 +23,7 @@ export const DECORATIVE_EXPAND_BUTTON_PROPS = { tabIndex: -1, 'aria-hidden': tru
  * entities decoded. Used as the accessible name of the row's checkbox.
  */
 export function getPlainLabel(label: string): string {
-    return DOMPurify.sanitize(label, { ALLOWED_TAGS: [], RETURN_DOM_FRAGMENT: true }).textContent ?? '';
+    return DOMPurify.sanitize(label, { ALLOWED_TAGS: [], RETURN_DOM_FRAGMENT: true })?.textContent ?? '';
 }
 
 /**

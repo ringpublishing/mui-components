@@ -2,6 +2,12 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.3] - 2026-12-07
+
+### Fixed
+
+- [@wniemiec-rasp]: `TreeView` and `DataTree` render a row whose label starts with a `<frameset>` tag, with an empty label, instead of throwing.
+
 ## [2.1.2] - 2026-11-26
 
 ### Fixed

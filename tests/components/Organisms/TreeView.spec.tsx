@@ -652,6 +652,22 @@ describe('Component: TreeView', () => {
             expect(loadItems).toHaveBeenCalledTimes(1);
         });
     });
+
+    it('should render the tree when a label starts with a frameset tag', () => {
+        const mockProps: TreeViewProps = {
+            variant: 'default',
+            items: [
+                { itemId: 'frameset-1', label: '<frameset>' },
+                { itemId: 'frameset-2', label: 'Item 2' },
+            ],
+            columns: [],
+            showColumnHeaders: false,
+        };
+
+        const { container } = renderTreeView(mockProps);
+
+        expect(container.textContent).toContain('Item 2');
+    });
 });
 
 describe('TreeView filterItems — regex metacharacters in the query', () => {
