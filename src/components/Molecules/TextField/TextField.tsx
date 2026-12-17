@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { IconButton, TextField as MuiTextField, Tooltip } from '@mui/material';
+import { IconButton, TextField as MuiTextField } from '@mui/material';
 import classNames from 'classnames';
 import { EllipsisVertical } from 'lucide-react';
 import { CommonComponentProps } from '../../../helpers/commonTypes.js';
@@ -9,6 +9,7 @@ import { ActionBox } from '../ActionBox/ActionBox.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
 import { WithRootDataTestIdOverride, resolveRootDataTestId } from '../../../helpers/dataTestId.js';
 import { resolveMoreActionsAriaLabel } from '../../../helpers/moreActionsAriaLabel.js';
+import { ScrollDismissTooltip } from '../../../helpers/ScrollDismissTooltip.js';
 
 type MuiTextFieldProps = React.ComponentProps<typeof MuiTextField>;
 
@@ -88,7 +89,7 @@ export function TextField(props: TextFieldProps): React.JSX.Element {
                 endAdornment:
                     actions.length > 0 &&
                     (actions.length === 1 ? (
-                        <Tooltip title={actions[0].disabledReason || actions[0].label}>
+                        <ScrollDismissTooltip title={actions[0].disabledReason || actions[0].label}>
                             <IconButton
                                 sx={{ ml: 1 }}
                                 aria-label={actions[0].label}
@@ -101,7 +102,7 @@ export function TextField(props: TextFieldProps): React.JSX.Element {
                             >
                                 {actions[0].icon}
                             </IconButton>
-                        </Tooltip>
+                        </ScrollDismissTooltip>
                     ) : (
                         <IconButton
                             ref={ref}

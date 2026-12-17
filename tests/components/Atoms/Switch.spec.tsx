@@ -1,6 +1,5 @@
 import React, { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-
 import { Switch } from '../../../src/components/Atoms/Switch/Switch.js';
 import { fireEvent, render, screen } from '../../test-utils/customRenderer.js';
 

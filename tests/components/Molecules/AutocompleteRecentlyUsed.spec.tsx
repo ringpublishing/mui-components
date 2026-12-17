@@ -10,7 +10,6 @@ import {
 } from '@testing-library/react';
 import { Settings2 } from 'lucide-react';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
 import { Autocomplete } from '../../../src/components/Molecules/Autocomplete/Autocomplete.js';
 import { getCreatedTheme } from '../../../src/index.js';
 

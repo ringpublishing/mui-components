@@ -1,7 +1,6 @@
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 import React from 'react';
 import { act, fireEvent, render, waitFor, within } from '@testing-library/react';
-
 import { SortableList } from '../../../src/index.js';
 
 interface Item {

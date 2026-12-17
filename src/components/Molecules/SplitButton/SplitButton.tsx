@@ -1,14 +1,13 @@
 import React, { useRef } from 'react';
 import classNames from 'classnames';
-
-import { Box, Button, ButtonGroup, ButtonGroupOwnProps, Tooltip } from '@mui/material';
+import { Box, Button, ButtonGroup, ButtonGroupOwnProps } from '@mui/material';
 import { ChevronDown } from 'lucide-react';
-
 import { Action } from '../../../types.js';
 import { ActionBox } from '../../Molecules/ActionBox/ActionBox.js';
 import { CommonComponentProps } from '../../../helpers/commonTypes.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
 import { getLucideSizeFromComponentSize } from '../../../helpers/lucideSize.js';
+import { ScrollDismissTooltip } from '../../../helpers/ScrollDismissTooltip.js';
 
 export interface SplitButtonProps extends CommonComponentProps, ButtonGroupOwnProps {
     /**
@@ -41,7 +40,7 @@ export function SplitButton(props: SplitButtonProps): React.JSX.Element {
             sx={{ textWrap: 'nowrap', ...sx }}
         >
             <ButtonGroup variant="outlined" color="primary" aria-label="split button" size={size} {...buttonGroupProps}>
-                <Tooltip title={mainAction.disabled && mainAction.disabledReason} placement="bottom">
+                <ScrollDismissTooltip title={mainAction.disabled && mainAction.disabledReason} placement="bottom">
                     <Box>
                         <Button
                             data-testid={`${dataTestId}-main`}
@@ -51,7 +50,7 @@ export function SplitButton(props: SplitButtonProps): React.JSX.Element {
                             {mainAction.label}
                         </Button>
                     </Box>
-                </Tooltip>
+                </ScrollDismissTooltip>
                 {extraActions.length > 0 && (
                     <Button
                         data-testid={`${dataTestId}-dropdown`}

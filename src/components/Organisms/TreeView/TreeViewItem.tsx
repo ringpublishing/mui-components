@@ -1,19 +1,8 @@
 import { createContext, forwardRef, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Plus, ChevronDown, ChevronUp, EllipsisVertical, RotateCw, Minus } from 'lucide-react';
-import {
-    alpha,
-    Box,
-    Checkbox,
-    CircularProgress,
-    IconButton,
-    PopperProps,
-    Theme,
-    Tooltip,
-    useTheme,
-} from '@mui/material';
+import { alpha, Box, Checkbox, CircularProgress, IconButton, PopperProps, Theme, useTheme } from '@mui/material';
 import { TreeItem } from '@mui/x-tree-view';
 import DOMPurify from 'dompurify';
-
 import { WithDataTestIdSuffix } from '../../../helpers/commonTypes.js';
 import { resolveItemDataTestId } from '../../../helpers/dataTestId.js';
 import { resolveMoreActionsAriaLabel } from '../../../helpers/moreActionsAriaLabel.js';
@@ -25,6 +14,7 @@ import { useNonDraggableRef } from '../SortableList/SortableList.js';
 import { Column } from './DefaultTreeView.js';
 import { filterItems, TreeViewItem } from './TreeView.js';
 import { DECORATIVE_EXPAND_BUTTON_PROPS, getPlainLabel } from '../../internal/tree/treeShared.js';
+import { ScrollDismissTooltip } from '../../../helpers/ScrollDismissTooltip.js';
 
 const TREE_VIEW_ICON_SIZE = 18;
 
@@ -220,7 +210,7 @@ export function TreeViewItemComponent(props: ChildTreeViewItemProps): React.JSX.
                     });
                 }
             }
-        } catch (error) {
+        } catch {
             setHasError(true);
             setExpandedItems(expandedItems.filter((id) => id !== itemId));
         } finally {
@@ -450,7 +440,7 @@ export function TreeViewItemComponent(props: ChildTreeViewItemProps): React.JSX.
                         ),
                     label: () => (
                         <>
-                            <Tooltip
+                            <ScrollDismissTooltip
                                 title={
                                     onDragAndDropEnd === undefined
                                         ? ''
@@ -475,7 +465,7 @@ export function TreeViewItemComponent(props: ChildTreeViewItemProps): React.JSX.
                                         alwaysShowTooltip={alwaysShowTooltip}
                                         tooltipTitle={tooltipTitle ?? label}
                                         letterSpacing="0px"
-                                        variant={'body2'}
+                                        variant="body2"
                                         dangerouslySetInnerHTML={{
                                             __html: sanitizedLabel,
                                         }}
@@ -506,7 +496,7 @@ export function TreeViewItemComponent(props: ChildTreeViewItemProps): React.JSX.
                                     >
                                         {!isCompact &&
                                             columns?.map((column) => (
-                                                <Typography key={column.name} width={column.width} variant={'body2'}>
+                                                <Typography key={column.name} width={column.width} variant="body2">
                                                     {props[column.name]}
                                                 </Typography>
                                             ))}
@@ -523,7 +513,7 @@ export function TreeViewItemComponent(props: ChildTreeViewItemProps): React.JSX.
                                                 {rowActions && (
                                                     <IconButton
                                                         ref={actionBoxRef.setRef}
-                                                        size={'small'}
+                                                        size="small"
                                                         aria-label={resolveMoreActionsAriaLabel(rowActionsAriaLabel)}
                                                         onClick={(e): void => {
                                                             e.stopPropagation();
@@ -531,7 +521,7 @@ export function TreeViewItemComponent(props: ChildTreeViewItemProps): React.JSX.
                                                         data-testid={`${dataTestId}-actions`}
                                                     >
                                                         <EllipsisVertical
-                                                            className={'RingTreeView-itemRowActionButton'}
+                                                            className="RingTreeView-itemRowActionButton"
                                                             size={TREE_VIEW_ICON_SIZE}
                                                         />
                                                         <ActionBox
@@ -548,7 +538,7 @@ export function TreeViewItemComponent(props: ChildTreeViewItemProps): React.JSX.
                                         <Box
                                             sx={{
                                                 height: isCompact ? '18px' : '32px',
-                                                //marginLeft: 'auto',
+                                                // marginLeft: 'auto',
                                                 display: 'flex',
                                                 alignItems: 'center',
                                             }}
@@ -557,8 +547,8 @@ export function TreeViewItemComponent(props: ChildTreeViewItemProps): React.JSX.
                                         </Box>
                                     )}
                                 </Box>
-                            </Tooltip>
-                            {dropLineUnderId === itemId ? <span className={'ring-tree-item-drop-line-under'} /> : null}
+                            </ScrollDismissTooltip>
+                            {dropLineUnderId === itemId ? <span className="ring-tree-item-drop-line-under" /> : null}
                         </>
                     ),
 

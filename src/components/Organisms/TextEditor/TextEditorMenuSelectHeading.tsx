@@ -69,14 +69,14 @@ export function TextEditorMenuSelectHeading(props: TextEditorMenuSelectHeadingPr
                 color: (theme): string => theme.palette.text.secondary,
                 '&::before': { display: 'none' },
             }}
-            variant={'standard'}
+            variant="standard"
         >
             {levels.map((level): React.JSX.Element => (
                 <MenuItem key={level} value={level}>
                     Heading {level}
                 </MenuItem>
             ))}
-            <MenuItem value={'p'}>Paragraph</MenuItem>
+            <MenuItem value="p">Paragraph</MenuItem>
         </Select>
     );
 }

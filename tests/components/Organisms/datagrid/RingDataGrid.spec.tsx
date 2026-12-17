@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import React, { useEffect } from 'react';
 import { GridColDef, GridRowsProp } from '@mui/x-data-grid';
 import { Trash2, Pencil, ListFilter } from 'lucide-react';
@@ -257,6 +257,70 @@ describe('RingDataGrid', () => {
                 <RingDataGrid rows={[]} columns={columns} labels={labels} totalRowCount={0} loading={true} />,
             );
             expect((await overlayInner(firstPage.container)).overflow).not.toBe('auto');
+        });
+
+        describe('fitEmptyToPlaceholder', () => {
+            const overlayHeightVariable = async (container: HTMLElement): Promise<string> => {
+                await new Promise((resolve) => setTimeout(resolve));
+
+                const root = container.querySelector('.MuiDataGrid-root') as HTMLElement;
+
+                return getComputedStyle(root).getPropertyValue('--DataGrid-overlayHeight').trim();
+            };
+
+            const mockLayoutHeight = (height: string): void => {
+                const original = window.getComputedStyle;
+
+                vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudo) => {
+                    const style = original.call(window, element, pseudo);
+
+                    return new Proxy(style, {
+                        get: (target, key): unknown => {
+                            const value = Reflect.get(target, key, target);
+
+                            if (key === 'height') {
+                                return height;
+                            }
+
+                            return typeof value === 'function' ? value.bind(target) : value;
+                        },
+                    });
+                });
+            };
+
+            afterEach(() => {
+                vi.restoreAllMocks();
+            });
+
+            it('sizes the overlay of an empty grid to the measured placeholder', async () => {
+                mockLayoutHeight('275.4px');
+
+                const { container, findByText } = render(
+                    <RingDataGrid
+                        rows={[]}
+                        columns={columns}
+                        labels={labels}
+                        totalRowCount={0}
+                        fitEmptyToPlaceholder={true}
+                    />,
+                );
+
+                await findByText('No results');
+
+                expect(await overlayHeightVariable(container)).toBe('276px');
+            });
+
+            it('leaves the overlay to the default of the grid without the prop', async () => {
+                mockLayoutHeight('275.4px');
+
+                const { container, findByText } = render(
+                    <RingDataGrid rows={[]} columns={columns} labels={labels} totalRowCount={0} />,
+                );
+
+                await findByText('No results');
+
+                expect(await overlayHeightVariable(container)).toBe('');
+            });
         });
     });
 

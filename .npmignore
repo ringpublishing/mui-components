@@ -5,8 +5,9 @@
 /tsconfig.build.json
 /tsconfig.json
 /vitest.config.ts
-.eslintignore
-.eslintrc*
+/eslint.config.js
+/eslint-suppressions.json
+/.prettierignore
 .lintstagedrc*
 .npmrc
 .env

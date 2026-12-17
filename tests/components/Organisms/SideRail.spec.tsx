@@ -5,7 +5,6 @@ import { FileText, Flag, Info, Settings, Tag } from 'lucide-react';
 import { Dialog, DialogContent } from '@mui/material';
 import { createTheme, ThemeProvider, type Theme } from '@mui/material/styles';
 import type { RingSideRailOwnerState } from '@ringpublishing/mui-theme';
-
 import { render } from '../../test-utils/customRenderer.js';
 import { SideRail, type SideRailItem, type SideRailPanel } from '../../../src/index.js';
 import { SideRailScrollButton } from '../../../src/components/Organisms/SideRail/components/SideRailScrollButton.js';

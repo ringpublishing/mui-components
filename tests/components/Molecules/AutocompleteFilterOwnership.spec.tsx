@@ -2,7 +2,6 @@ import React from 'react';
 import { ThemeProvider } from '@mui/material';
 import { act, fireEvent, render as testingLibraryRender, RenderResult, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-
 import { Autocomplete } from '../../../src/components/Molecules/Autocomplete/Autocomplete.js';
 import { getCreatedTheme } from '../../../src/index.js';
 

@@ -1,18 +1,51 @@
 // Type-level contract: `tsc` (build:check-ts) checks this file; Vitest does not collect `*.test-d.ts`.
+import type { CSSObject, Theme } from '@mui/material/styles';
+import type {
+    RingCommentsClassKey,
+    RingCommentsOwnerState,
+    RingCommentsSlotStyle,
+    RingCommentsStyles,
+} from '@ringpublishing/mui-theme';
 import type { QueryClient } from '@tanstack/react-query';
-import type { AnchorHTMLAttributes, ComponentProps, ForwardRefExoticComponent, ReactNode, RefAttributes } from 'react';
+import type {
+    AnchorHTMLAttributes,
+    ComponentProps,
+    ForwardRefExoticComponent,
+    ReactNode,
+    Ref,
+    RefAttributes,
+} from 'react';
 import { describe, expectTypeOf, it } from 'vitest';
 import type {
+    AccordionProps,
+    AccordionSlotProps,
+    AccordionSummarySlotProps,
     ActionBoxItem,
     ActiveCardChangeParams,
     AlertAction,
     AlertProps,
+    AnyComments2Props,
     AutocompleteOption,
     BottomBarApiRef,
     BottomBarContextState,
     BottomBarSlotProps,
     BulkOperationAction,
     CommentProps,
+    Comments2,
+    Comments2ActionsLabels,
+    Comments2AriaLabels,
+    Comments2BaseProps,
+    Comments2CommentIdProp,
+    Comments2CommentProps,
+    Comments2Labels,
+    Comments2OnAddApi,
+    Comments2OnAddType,
+    Comments2OnDeleteApi,
+    Comments2OnDeleteType,
+    Comments2OnUpdateApi,
+    Comments2OnUpdateType,
+    Comments2Props,
+    ControlledComments2Props,
     CommonComponentProps,
     CommonTreeViewProps,
     createSpacerItem,
@@ -58,6 +91,7 @@ import type {
     SpacerItemProps,
     DataTreeProps,
     TreeQueryClient,
+    UncontrolledComments2Props,
     useActiveCardChange,
     useGridApiRef,
     VariantType,
@@ -273,5 +307,181 @@ describe('NavigationMenu, NavigationMenuGroup and NavigationMenuItem', () => {
         Item({ to: '/users', children: 'Users' });
         // @ts-expect-error -- `target` belongs to an anchor, which only `href` makes the item
         Item({ target: '_blank', children: 'Users' });
+    });
+});
+
+// Called the way JSX calls the component, so the compiler picks one of its overloads.
+declare const Comments2Component: typeof Comments2;
+declare const onAdd: Comments2OnAddType;
+declare const onUpdate: Comments2OnUpdateType;
+declare const onDelete: Comments2OnDeleteType;
+
+describe('Comments2', () => {
+    it('holds the comments itself or takes them from comments, never both', () => {
+        Comments2Component({ comments: [] });
+        Comments2Component({ initialComments: [] });
+        Comments2Component({});
+        // @ts-expect-error -- `comments` and `initialComments` are two different modes
+        Comments2Component({ comments: [], initialComments: [] });
+    });
+
+    it('takes props typed as the whole union, as a wrapper passes them on', () => {
+        const uncontrolled: AnyComments2Props = { initialComments: [] };
+        const controlled: AnyComments2Props = { comments: [] };
+
+        Comments2Component(uncontrolled);
+        Comments2Component(controlled);
+        // @ts-expect-error -- `comments` and `initialComments` are two different modes
+        const both: AnyComments2Props = { comments: [], initialComments: [] };
+
+        Comments2Component(both);
+    });
+
+    it('Comments2Props holds the props of the uncontrolled mode and can be extended by an interface', () => {
+        interface WrapperProps extends Comments2Props {
+            title: string;
+        }
+
+        const props: WrapperProps = { title: '', initialComments: [], labels: { placeholder: '' }, onAdd };
+
+        Comments2Component(props);
+        // @ts-expect-error -- `comments` belongs to ControlledComments2Props
+        const controlled: Comments2Props = { comments: [] };
+
+        Comments2Component(controlled);
+    });
+
+    it('every label is optional', () => {
+        const labels: Comments2Labels = { placeholder: '', editing: '', modified: '', cancel: '', add: '', update: '' };
+
+        expectTypeOf<Comments2Props['labels']>().toEqualTypeOf<Partial<Comments2Labels> | undefined>();
+        Comments2Component({ labels, initialComments: [] });
+    });
+
+    it('Comments2Labels holds the texts of the buttons, Comments2ActionsLabels', () => {
+        expectTypeOf<Comments2ActionsLabels>().toEqualTypeOf<{ cancel: string; add: string; update: string }>();
+        expectTypeOf<Comments2Labels>().toExtend<Comments2ActionsLabels>();
+    });
+
+    it('without comments, a callback gets the id of the comment and an api', () => {
+        expectTypeOf<Comments2CommentIdProp>().toEqualTypeOf<string | number | null>();
+        expectTypeOf<Parameters<Comments2OnAddType>[1]>().toEqualTypeOf<Comments2OnAddApi>();
+        expectTypeOf<Parameters<Comments2OnUpdateType>[0]>().toEqualTypeOf<Comments2CommentIdProp>();
+        expectTypeOf<Parameters<Comments2OnUpdateType>[2]>().toEqualTypeOf<Comments2OnUpdateApi>();
+        expectTypeOf<Parameters<Comments2OnDeleteType>[0]>().toEqualTypeOf<Comments2CommentIdProp>();
+        expectTypeOf<Parameters<Comments2OnDeleteType>[1]>().toEqualTypeOf<Comments2OnDeleteApi>();
+    });
+
+    it('an api ends the request with its result or with an error message', () => {
+        expectTypeOf<Comments2OnAddApi>().toEqualTypeOf<{
+            addComment: (comment: Comments2CommentProps) => void;
+            setError: (errorMessage: string) => void;
+        }>();
+        expectTypeOf<Comments2OnUpdateApi>().toEqualTypeOf<{
+            updateComment: (updatedData: Partial<Comments2CommentProps>) => void;
+            setError: (errorMessage: string) => void;
+        }>();
+        expectTypeOf<Comments2OnDeleteApi>().toEqualTypeOf<{
+            deleteComment: () => void;
+            setError: (errorMessage: string) => void;
+        }>();
+    });
+
+    it('with comments, the callbacks get only what the user did and may return anything', () => {
+        expectTypeOf<ControlledComments2Props['onAdd']>().toEqualTypeOf<((text: string) => void) | undefined>();
+        expectTypeOf<ControlledComments2Props['onResolve']>().toEqualTypeOf<
+            ((id: Comments2CommentProps['id']) => void) | undefined
+        >();
+        Comments2Component({
+            comments: [],
+            onAdd: (text: string): Promise<string> => Promise.resolve(text),
+            onUpdate: (): void => undefined,
+            onDelete: (): void => undefined,
+            onResolve: (): void => undefined,
+            onReopen: (): void => undefined,
+            isAdding: true,
+            addErrorMessage: 'Error',
+        });
+    });
+
+    it('with comments, takes no callback that expects an api', () => {
+        // @ts-expect-error -- `onAdd` with an api belongs to `initialComments`
+        Comments2Component({ comments: [], onAdd });
+        // @ts-expect-error -- `onUpdate` with an api belongs to `initialComments`
+        Comments2Component({ comments: [], onUpdate });
+        // @ts-expect-error -- `onDelete` with an api belongs to `initialComments`
+        Comments2Component({ comments: [], onDelete });
+    });
+
+    it('without comments, takes the callbacks with an api and nothing of the controlled mode', () => {
+        Comments2Component({ initialComments: [], onAdd, onUpdate, onDelete });
+        Comments2Component({ onAdd, onUpdate, onDelete });
+        // @ts-expect-error -- resolving needs `comments`
+        Comments2Component({ initialComments: [], onResolve: (): void => undefined });
+        // @ts-expect-error -- reopening needs `comments`
+        Comments2Component({ onReopen: (): void => undefined });
+        // @ts-expect-error -- `isAdding` needs `comments`
+        Comments2Component({ initialComments: [], isAdding: true });
+        // @ts-expect-error -- an `onAdd` without an api needs `comments`
+        Comments2Component({ initialComments: [], onAdd: (): void => undefined });
+    });
+
+    it('a comment carries the state of its request', () => {
+        expectTypeOf<Comments2CommentProps['isPending']>().toEqualTypeOf<boolean | undefined>();
+        expectTypeOf<Comments2CommentProps['errorMessage']>().toEqualTypeOf<string | undefined>();
+    });
+
+    it('both modes share Comments2BaseProps, with the accessible names in Comments2AriaLabels', () => {
+        expectTypeOf<ControlledComments2Props>().toExtend<Comments2BaseProps>();
+        expectTypeOf<Comments2Props>().toExtend<Comments2BaseProps>();
+        expectTypeOf<Comments2BaseProps['ariaLabels']>().toEqualTypeOf<Comments2AriaLabels | undefined>();
+        expectTypeOf<Comments2AriaLabels['moreActions']>().toEqualTypeOf<string | undefined>();
+    });
+
+    it('UncontrolledComments2Props is another name for Comments2Props', () => {
+        expectTypeOf<UncontrolledComments2Props>().toEqualTypeOf<Comments2Props>();
+    });
+});
+
+type RingCommentsSlotStyleFunction = Extract<RingCommentsSlotStyle, (...args: never[]) => unknown>;
+
+// The theme types Comments2 reads its look from, as `@ringpublishing/mui-theme` publishes them.
+describe('theme slot RingComments', () => {
+    it('theme.ringComponents.RingComments holds a style for each slot of Comments2', () => {
+        expectTypeOf<Theme['ringComponents']['RingComments']>().toEqualTypeOf<RingCommentsStyles | undefined>();
+        expectTypeOf<RingCommentsStyles>().toEqualTypeOf<
+            Partial<Record<RingCommentsClassKey, RingCommentsSlotStyle>>
+        >();
+    });
+
+    it('a slot style is a style object, or a function of the owner state and the theme that returns one', () => {
+        expectTypeOf<CSSObject>().toExtend<RingCommentsSlotStyle>();
+        expectTypeOf<RingCommentsSlotStyleFunction>()
+            .parameter(0)
+            .toEqualTypeOf<{ ownerState: RingCommentsOwnerState; theme: Theme }>();
+        expectTypeOf<RingCommentsSlotStyleFunction>().returns.toEqualTypeOf<CSSObject>();
+    });
+});
+
+declare const headerRef: Ref<HTMLDivElement>;
+
+describe('Accordion slotProps', () => {
+    it('takes the slot props of MUI and summary, with the ref and the data-testid of the header', () => {
+        const slotProps: AccordionSlotProps = {
+            summary: { ref: headerRef, 'data-testid': 'header' },
+            transition: { unmountOnExit: true },
+        };
+
+        expectTypeOf(slotProps).toExtend<AccordionProps['slotProps']>();
+        expectTypeOf<AccordionProps['slotProps']>().toEqualTypeOf<AccordionSlotProps | undefined>();
+        expectTypeOf<AccordionSummarySlotProps['ref']>().toEqualTypeOf<Ref<HTMLDivElement> | undefined>();
+        expectTypeOf<AccordionSummarySlotProps['data-testid']>().toEqualTypeOf<string | undefined>();
+    });
+
+    it('summary takes no other prop of the header', () => {
+        // @ts-expect-error -- `summary` holds only the ref and the data-testid
+        const slotProps: AccordionSlotProps = { summary: { onClick: (): void => undefined } };
+
+        expectTypeOf(slotProps).toExtend<AccordionSlotProps>();
     });
 });

@@ -1,6 +1,5 @@
 import type React from 'react';
 import type { ThemeConfigProps as CoreThemeConfigProps } from '@ringpublishing/mui-theme';
-
 import { ThemeConfig as PublicThemeConfig } from './theme.js';
 
 // Internal to the library's tests and Storybook, never exported from a package entry: the public props leave out

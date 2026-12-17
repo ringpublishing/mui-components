@@ -1,7 +1,6 @@
 import { Button, Typography, type ButtonProps, type TypographyProps } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import type { RingFileUploaderClassKey, RingFileUploaderOwnerState } from '@ringpublishing/mui-theme';
-
 import {
     createRingSlotStyle,
     type RingSlot,

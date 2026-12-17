@@ -1,5 +1,4 @@
 import { readFileSync, writeFileSync } from 'fs';
-
 import { findFiles, SOURCE_FILE_EXTENSIONS } from './file-walker.js';
 
 const PACKAGE_NAME = '@ringpublishing/mui-components';

@@ -1,6 +1,6 @@
 import { PopperPlacementType } from '@mui/material';
 
-//Map created based on https://v8.mui.com/material-ui/react-popover/
+// Map created based on https://v8.mui.com/material-ui/react-popover/
 export function determinePopoverPositions(placement: PopperPlacementType | undefined): object {
     switch (placement) {
         case 'bottom-end':

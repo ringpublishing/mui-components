@@ -7,7 +7,6 @@ import {
     GridRowId,
     GridRowParams,
 } from '@mui/x-data-grid';
-
 import { ComboCellChips } from './renderComboCell.js';
 import { Placeholder, PlaceholderStateLabels, PlaceholderVariant } from '../../Molecules/Placeholder/Placeholder.js';
 import { Action } from '../../../types.js';
@@ -26,7 +25,7 @@ export const prepareChips = (chips: ComboCellChips): preparedChipsType => {
     };
 
     if (typeof chips === 'string') {
-        result.chips.push(<Chip label={chips} size="small" key={'combo-chip'} />);
+        result.chips.push(<Chip label={chips} size="small" key="combo-chip" />);
     } else if (Array.isArray(chips)) {
         for (let i = 0; i < chips.length; i++) {
             const chip = chips[i];

@@ -3,7 +3,6 @@ import { describe, it, expect, beforeEach, afterEach, beforeAll } from 'vitest';
 import fs from 'fs/promises';
 import os from 'os';
 import path from 'path';
-
 import { migrateFile, runComponentNameMigration } from '../../src/migration-utilities/component-name-migrator.js';
 
 const TEST_PACKAGE_NAME = '@ring-internal/ui-components';

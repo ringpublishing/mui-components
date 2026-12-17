@@ -4,7 +4,6 @@ import { SimpleTreeView } from '@mui/x-tree-view';
 import { DndContext, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { SortableContext, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { Box, Theme, Typography, PopperProps } from '@mui/material';
-
 import {
     CommonTreeViewProps,
     filterItems,
@@ -329,7 +328,10 @@ export function DefaultTreeView(props: DefaultTreeViewProps): React.JSX.Element 
                     // else, line should be under the item before the second one
                 } else {
                     const previousItemId = visibleItems[Math.max(item1Index, item2Index) - 1]?.itemId;
-                    previousItemId && previousItemId !== itemId && setDropLineUnderId(previousItemId);
+
+                    if (previousItemId && previousItemId !== itemId) {
+                        setDropLineUnderId(previousItemId);
+                    }
                 }
             } else if (collisionsWithOtherItems.length === 1) {
                 const itemIndex = visibleItems.findIndex((i) => i.itemId === collisionsWithOtherItems[0].id);
@@ -348,7 +350,11 @@ export function DefaultTreeView(props: DefaultTreeViewProps): React.JSX.Element 
                     // drop line under the previous item - handles first child of parent node
                     default: {
                         const previousItemId = visibleItems[itemIndex - 1]?.itemId;
-                        previousItemId && previousItemId !== itemId && setDropLineUnderId(previousItemId);
+
+                        if (previousItemId && previousItemId !== itemId) {
+                            setDropLineUnderId(previousItemId);
+                        }
+
                         break;
                     }
                 }
@@ -411,7 +417,7 @@ export function DefaultTreeView(props: DefaultTreeViewProps): React.JSX.Element 
         >
             {withSearch && (
                 <SearchBox
-                    defaultValue={''}
+                    defaultValue=""
                     searchFunc={(q): void => setQuery(q)}
                     debounceTime={searchDebounceTime}
                     sx={{
@@ -433,7 +439,7 @@ export function DefaultTreeView(props: DefaultTreeViewProps): React.JSX.Element 
                         marginY: 1,
                     }}
                 >
-                    <Typography variant={'caption'} width={'calc(320px - 32px)'}>
+                    <Typography variant="caption" width="calc(320px - 32px)">
                         {itemsLabelColumnHeader}
                     </Typography>
                     <Box
@@ -444,11 +450,11 @@ export function DefaultTreeView(props: DefaultTreeViewProps): React.JSX.Element 
                         }}
                     >
                         {columns?.map((column) => (
-                            <Typography key={column.name} width={column.width} variant={'caption'}>
+                            <Typography key={column.name} width={column.width} variant="caption">
                                 {column.header}
                             </Typography>
                         ))}
-                        <Box width={'35px'} />
+                        <Box width="35px" />
                     </Box>
                 </Box>
             )}
@@ -497,7 +503,11 @@ export function DefaultTreeView(props: DefaultTreeViewProps): React.JSX.Element 
                                 const destinationIndex = nextVisibleItemId
                                     ? getItemIndexById(nextVisibleItemId, items)
                                     : null;
-                                destinationIndex && onDragAndDropEnd(sourceIndex, destinationIndex);
+
+                                if (destinationIndex) {
+                                    onDragAndDropEnd(sourceIndex, destinationIndex);
+                                }
+
                                 break;
                             }
                         }
@@ -515,7 +525,7 @@ export function DefaultTreeView(props: DefaultTreeViewProps): React.JSX.Element 
                                 return (
                                     <TreeViewItemComponent
                                         setExpandedItems={setExpandedItems}
-                                        currentSelectedItem={''}
+                                        currentSelectedItem=""
                                         order={[index]}
                                         key={item.itemId}
                                         {...item}

@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-
 import { Alert, AlertProps } from '../../../src/components/Atoms/Alert/Alert.js';
 
 describe('Alert Component', () => {

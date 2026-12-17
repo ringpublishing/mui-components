@@ -1,10 +1,11 @@
 import React from 'react';
-import { Chip, Avatar, Tooltip } from '@mui/material';
+import { Chip, Avatar } from '@mui/material';
 import { GridRowId } from '@mui/x-data-grid';
 import { get } from 'lodash';
 import { Image } from 'lucide-react';
 import { RingLucideIcon } from '../../../helpers/RingLucideIcon.js';
 import { BottomBarSlotProps } from './BottomBarContainer.js';
+import { ScrollDismissTooltip } from '../../../helpers/ScrollDismissTooltip.js';
 
 interface RowData {
     id: GridRowId;
@@ -32,7 +33,7 @@ export function ChipItem(props: ChipItemProps): React.JSX.Element {
     const tooltip = getTooltip ? getTooltip(selectedRow) : label;
 
     return (
-        <Tooltip key={`tooltip-${selectedRow.id}`} title={tooltip} placement="top" enterDelay={500}>
+        <ScrollDismissTooltip key={`tooltip-${selectedRow.id}`} title={tooltip} placement="top" enterDelay={500}>
             <Chip
                 key={selectedRow.id}
                 avatar={
@@ -56,6 +57,6 @@ export function ChipItem(props: ChipItemProps): React.JSX.Element {
                     cursor: onClick ? 'pointer' : 'default',
                 }}
             />
-        </Tooltip>
+        </ScrollDismissTooltip>
     );
 }

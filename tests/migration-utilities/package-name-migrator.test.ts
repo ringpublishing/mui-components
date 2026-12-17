@@ -3,9 +3,7 @@ import fs from 'fs/promises';
 import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
-
 import { describe, it, expect, beforeEach, afterEach, beforeAll, vi } from 'vitest';
-
 import {
     migratePackageNameInFile,
     runPackageNameMigration,

@@ -3,9 +3,9 @@ import { ClickAwayListener, Tabs, useMediaQuery, type Theme } from '@mui/materia
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import classNames from 'classnames';
 import type { RingSideRailDrawerVariant, RingSideRailOwnerState } from '@ringpublishing/mui-theme';
-
 import { RingLucideIcon } from '../../../helpers/RingLucideIcon.js';
 import { buildRingDataTestId, useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
+import { usePrefersReducedMotion } from '../../../helpers/hooks/usePrefersReducedMotion.js';
 import { resolveItemDataTestId } from '../../../helpers/dataTestId.js';
 import type {
     ControlledSideRailProps,
@@ -36,8 +36,6 @@ const DEFAULT_ARIA_LABELS = {
 };
 
 const DEFAULT_DRAWER_WIDTH = 380;
-
-const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
 // MUI's dialogs, menus and popovers, and any other dialog marked modal.
 const MODAL_SELECTOR = '.MuiModal-root, [aria-modal="true"]';
@@ -123,7 +121,7 @@ export function SideRail(props: SideRailProps): React.JSX.Element {
     const focusShownPanelRef = useRef(false);
     const baseId = useId();
     const isSmallScreen = useMediaQuery(isSmallScreenQuery);
-    const prefersReducedMotion = useMediaQuery(REDUCED_MOTION);
+    const prefersReducedMotion = usePrefersReducedMotion();
     const { activeItemId, shownId, openedIds, activate, close, handleDrawerExited } = useSideRailState({
         visibleItems: [...visibleItems, ...visibleBottomItems],
         controlledActiveItemId,

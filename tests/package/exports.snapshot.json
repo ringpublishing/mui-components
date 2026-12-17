@@ -11,6 +11,16 @@
     },
     {
         "entry": ".",
+        "name": "AccordionSlotProps",
+        "kind": "type"
+    },
+    {
+        "entry": ".",
+        "name": "AccordionSummarySlotProps",
+        "kind": "type"
+    },
+    {
+        "entry": ".",
         "name": "Action",
         "kind": "type"
     },
@@ -82,6 +92,11 @@
     {
         "entry": ".",
         "name": "AlertProps",
+        "kind": "type"
+    },
+    {
+        "entry": ".",
+        "name": "AnyComments2Props",
         "kind": "type"
     },
     {
@@ -251,6 +266,76 @@
     },
     {
         "entry": ".",
+        "name": "Comments2",
+        "kind": "value"
+    },
+    {
+        "entry": ".",
+        "name": "Comments2ActionsLabels",
+        "kind": "type"
+    },
+    {
+        "entry": ".",
+        "name": "Comments2AriaLabels",
+        "kind": "type"
+    },
+    {
+        "entry": ".",
+        "name": "Comments2BaseProps",
+        "kind": "type"
+    },
+    {
+        "entry": ".",
+        "name": "Comments2CommentIdProp",
+        "kind": "type"
+    },
+    {
+        "entry": ".",
+        "name": "Comments2CommentProps",
+        "kind": "type"
+    },
+    {
+        "entry": ".",
+        "name": "Comments2Labels",
+        "kind": "type"
+    },
+    {
+        "entry": ".",
+        "name": "Comments2OnAddApi",
+        "kind": "type"
+    },
+    {
+        "entry": ".",
+        "name": "Comments2OnAddType",
+        "kind": "type"
+    },
+    {
+        "entry": ".",
+        "name": "Comments2OnDeleteApi",
+        "kind": "type"
+    },
+    {
+        "entry": ".",
+        "name": "Comments2OnDeleteType",
+        "kind": "type"
+    },
+    {
+        "entry": ".",
+        "name": "Comments2OnUpdateApi",
+        "kind": "type"
+    },
+    {
+        "entry": ".",
+        "name": "Comments2OnUpdateType",
+        "kind": "type"
+    },
+    {
+        "entry": ".",
+        "name": "Comments2Props",
+        "kind": "type"
+    },
+    {
+        "entry": ".",
         "name": "CommentsActionsLabels",
         "kind": "type"
     },
@@ -287,6 +372,11 @@
     {
         "entry": ".",
         "name": "ContentListProps",
+        "kind": "type"
+    },
+    {
+        "entry": ".",
+        "name": "ControlledComments2Props",
         "kind": "type"
     },
     {
@@ -1383,6 +1473,11 @@
         "entry": ".",
         "name": "Typography",
         "kind": "value"
+    },
+    {
+        "entry": ".",
+        "name": "UncontrolledComments2Props",
+        "kind": "type"
     },
     {
         "entry": ".",

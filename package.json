@@ -35,9 +35,8 @@
         "build": "npm-run-all build:*",
         "build:check-ts": "tsc",
         "build:library": "tsc -p tsconfig.build.json --declaration false && tsc -p tsconfig.build.json --emitDeclarationOnly --removeComments false",
-        "build:move-images": "mkdir -p dist/components/Molecules/Placeholder/images && cp src/components/Molecules/Placeholder/images/*.svg dist/components/Molecules/Placeholder/images",
         "lint": "npm run lint:js",
-        "lint:js": "eslint --ext .js,.jsx,.ts,.tsx src/ tests/",
+        "lint:js": "eslint src/ tests/",
         "lint:js:fix": "npm run lint:js -- --fix",
         "generate:version": "tsx scripts/generate-version.ts",
         "prebuild": "npm run build --prefix ../theme && rimraf dist && npm run generate:version && npm run sync:theme-peer",
@@ -77,7 +76,7 @@
     "devDependencies": {
         "@emotion/react": "^11.14.0",
         "@emotion/styled": "^11.14.1",
-        "@ringieraxelspringer/eslint-config": "^24.3.0",
+        "@ringieraxelspringer/eslint-config": "^26.1.0",
         "@ringieraxelspringer/tsconfig": "^8.3.0",
         "@ringpublishing/mui-theme": "*",
         "@tanstack/react-query": "^5.0.0",
@@ -89,7 +88,7 @@
         "@types/react": "^19.0.0",
         "@types/react-dom": "^19.0.0",
         "dayjs": "^1.0.0",
-        "eslint-config-prettier": "^10.0.0",
+        "eslint-config-prettier": "^10.2.0",
         "jsdom": "^26.0.0",
         "lucide-react": "1.64.0",
         "npm-run-all": "^4.0.0",
@@ -128,139 +127,5 @@
     "lint-staged": {
         "*.{ts,tsx}": "eslint --no-ignore",
         "*.{ts,tsx,js,jsx,json,mdx,css}": "prettier --check"
-    },
-    "eslintConfig": {
-        "extends": [
-            "@ringieraxelspringer/eslint-config",
-            "prettier"
-        ],
-        "rules": {
-            "n/no-unsupported-features/node-builtins": "off",
-            "react/prop-types": "off",
-            "react-hooks/rules-of-hooks": "off"
-        },
-        "overrides": [
-            {
-                "files": [
-                    "tests/**/*.{ts,tsx}"
-                ],
-                "rules": {
-                    "@typescript-eslint/no-unused-expressions": "error"
-                }
-            },
-            {
-                "files": [
-                    "src/components/Atoms/**"
-                ],
-                "rules": {
-                    "@typescript-eslint/no-restricted-imports": [
-                        "error",
-                        {
-                            "patterns": [
-                                {
-                                    "group": [
-                                        "**/Molecules/**",
-                                        "**/Organisms/**",
-                                        "**/Templates/**",
-                                        "**/internal/**"
-                                    ],
-                                    "message": "Atoms import only atoms, helpers and MUI.",
-                                    "allowTypeImports": true
-                                }
-                            ]
-                        }
-                    ]
-                }
-            },
-            {
-                "files": [
-                    "src/components/Molecules/**"
-                ],
-                "rules": {
-                    "@typescript-eslint/no-restricted-imports": [
-                        "error",
-                        {
-                            "patterns": [
-                                {
-                                    "group": [
-                                        "**/Organisms/**",
-                                        "**/Templates/**"
-                                    ],
-                                    "message": "Molecules import only atoms, molecules, internal, helpers and MUI.",
-                                    "allowTypeImports": true
-                                }
-                            ]
-                        }
-                    ]
-                }
-            },
-            {
-                "files": [
-                    "src/components/Organisms/**"
-                ],
-                "rules": {
-                    "@typescript-eslint/no-restricted-imports": [
-                        "error",
-                        {
-                            "patterns": [
-                                {
-                                    "group": [
-                                        "**/Templates/**"
-                                    ],
-                                    "message": "Organisms do not import templates.",
-                                    "allowTypeImports": true
-                                }
-                            ]
-                        }
-                    ]
-                }
-            },
-            {
-                "files": [
-                    "src/components/internal/**"
-                ],
-                "rules": {
-                    "@typescript-eslint/no-restricted-imports": [
-                        "error",
-                        {
-                            "patterns": [
-                                {
-                                    "group": [
-                                        "**/Organisms/**",
-                                        "**/Templates/**"
-                                    ],
-                                    "message": "internal/ imports at most molecules.",
-                                    "allowTypeImports": true
-                                }
-                            ]
-                        }
-                    ]
-                }
-            },
-            {
-                "files": [
-                    "src/helpers/**",
-                    "src/theme/**",
-                    "src/icons/**",
-                    "src/types.ts"
-                ],
-                "rules": {
-                    "@typescript-eslint/no-restricted-imports": [
-                        "error",
-                        {
-                            "patterns": [
-                                {
-                                    "group": [
-                                        "**/components/**"
-                                    ],
-                                    "message": "helpers, theme, icons and types do not import components.",
-                                    "allowTypeImports": true
-                                }
-                            ]
-                        }
-                    ]
-                }
-            }
-        ]
     }
 }

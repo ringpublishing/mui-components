@@ -1,10 +1,8 @@
 import React from 'react';
 import { Box, Divider, ToggleButtonGroup } from '@mui/material';
 import { Bold, Italic, List, ListOrdered, Image, Link2 } from 'lucide-react';
-
 import { useCurrentEditor } from '@tiptap/react';
 import { Editor } from '@tiptap/core';
-
 import { TextEditorMenuToggleButton } from './TextEditorMenuToggleButton.js';
 import { TextEditorImageAttributes, TextEditorLinkAttributes } from './TextEditor.js';
 import { TextEditorMenuTestIdProvider } from './textEditorMenuTestIdContext.js';

@@ -24,6 +24,7 @@ export * from './Molecules/SearchBar/index.js';
 export * from './Molecules/SearchBox/index.js';
 export * from './Molecules/SplitButton/index.js';
 export * from './Organisms/Comments/index.js';
+export * from './Organisms/Comments2/index.js';
 export * from './Organisms/ContentList/index.js';
 export * from './Organisms/DataGrid/index.js';
 export * from './Organisms/DataTree/index.js';

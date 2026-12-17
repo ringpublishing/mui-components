@@ -1,7 +1,6 @@
 import React from 'react';
 import classNames from 'classnames';
 import { Switch as MuiSwitch, SwitchProps as MuiSwitchProps } from '@mui/material';
-
 import { CommonComponentProps } from '../../../helpers/commonTypes.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
 

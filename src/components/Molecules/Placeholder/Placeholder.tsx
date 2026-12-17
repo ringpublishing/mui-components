@@ -1,12 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Box, Typography, useTheme, ButtonProps, Button, Stack } from '@mui/material';
+import { visuallyHidden } from '@mui/utils';
+import { CircleAlert, Inbox, ListX, SearchX, SquareMousePointer, type LucideIcon } from 'lucide-react';
 import { CommonComponentProps, CommonLanguages } from '../../../helpers/commonTypes.js';
-import errorSVG from './images/Error.svg';
-import notFoundSVG from './images/Not_found.svg';
-import emptySVG from './images/Empty.svg';
-import { defaultLabels } from './defaultLabels.js';
-import emptyBoxSVG from './images/EmptyBox.svg';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
+import { FeaturedIcon, type FeaturedIconColor } from '../../Atoms/FeaturedIcon/FeaturedIcon.js';
+import { defaultLabels } from './defaultLabels.js';
 
 export interface PlaceholderLabels {
     header?: string;
@@ -68,9 +67,17 @@ export interface PlaceholderProps extends CommonComponentProps {
      */
     buttons?: ButtonProps[];
     /**
-     * Custom icon as img tag
+     * Element shown instead of the variant's icon, such as a `FeaturedIcon` or an illustration; with it, the `-icon`
+     * test id and the variant's hidden alt text are not rendered. Without it, the variant's icon is shown on a large
+     * `FeaturedIcon` plate.
      */
     img?: React.JSX.Element;
+    /**
+     * `compact` fits a panel: 8 px between the icon and the texts, the description in `body2` and no margin around;
+     * the icon plate and the 340 px limit on the texts stay.
+     * @default 'standard'
+     */
+    density?: 'standard' | 'compact';
 }
 
 export enum PlaceholderVariant {
@@ -81,34 +88,41 @@ export enum PlaceholderVariant {
     EMPTY_BOX = 'empty_box',
 }
 
+const VARIANT_ICONS: Record<PlaceholderVariant, { icon: LucideIcon; color: FeaturedIconColor; alt: string }> = {
+    [PlaceholderVariant.ERROR]: { icon: CircleAlert, color: 'error', alt: 'Error' },
+    [PlaceholderVariant.ERROR_LIST]: { icon: ListX, color: 'error', alt: 'Error' },
+    [PlaceholderVariant.NOT_FOUND]: { icon: SearchX, color: 'default', alt: 'Not found' },
+    [PlaceholderVariant.EMPTY]: { icon: SquareMousePointer, color: 'default', alt: 'Empty' },
+    [PlaceholderVariant.EMPTY_BOX]: { icon: Inbox, color: 'default', alt: 'Empty box' },
+};
+
 export function Placeholder(props: PlaceholderProps): React.JSX.Element {
     const theme = useTheme();
     const {
         labels,
         variant = PlaceholderVariant.ERROR,
+        density = 'standard',
         language = theme.locale || CommonLanguages.enUS,
         buttons = [],
         dataTestIdSuffix,
     } = props;
     const dataTestId = useRingDataTestId('Placeholder', dataTestIdSuffix, variant);
 
-    const getSVGIcon = (variant: PlaceholderVariant): React.JSX.Element => {
+    const getIcon = (variant: PlaceholderVariant): React.JSX.Element => {
         if (props?.img) {
             return props.img;
         }
 
-        switch (variant) {
-            case PlaceholderVariant.ERROR:
-                return <img src={errorSVG} alt="Error" />;
-            case PlaceholderVariant.NOT_FOUND:
-                return <img src={notFoundSVG} alt="Not found" />;
-            case PlaceholderVariant.EMPTY:
-                return <img src={emptySVG} alt="Empty" />;
-            case PlaceholderVariant.EMPTY_BOX:
-                return <img src={emptyBoxSVG} alt="Empty box" />;
-            default:
-                return <img src={errorSVG} alt="Error" />;
-        }
+        // A `variant` outside the enum (plain JavaScript, a value from an API) gets the error icon.
+        const { icon, color, alt } = VARIANT_ICONS[variant] ?? VARIANT_ICONS[PlaceholderVariant.ERROR];
+
+        return (
+            <>
+                <FeaturedIcon icon={icon} color={color} size="large" dataTestId={`${dataTestId}-icon`} />
+                {/* Tests and assistive technology find the placeholder by the variant's alt text. */}
+                <Box component="img" alt={alt} sx={visuallyHidden} />
+            </>
+        );
     };
 
     const getLabels = (): PlaceholderLabels => {
@@ -139,40 +153,41 @@ export function Placeholder(props: PlaceholderProps): React.JSX.Element {
         return <></>;
     };
 
-    const [labelsToShow, setLabelsToShow] = useState<PlaceholderLabels>(getLabels());
-
-    useEffect(() => {
-        setLabelsToShow(getLabels());
-    }, [labels, theme.locale, variant, language]);
+    // Derived in render, so new labels show in the same frame as the new variant or icon.
+    const labelsToShow = getLabels();
 
     return (
         <Stack
             data-testid={dataTestId}
-            spacing={3}
-            sx={{ alignItems: 'center', m: 4, ...props.sx }}
+            spacing={density === 'compact' ? 1 : 3}
+            // The hidden alt image is absolutely positioned: here it stays inside the placeholder, so a parent that
+            // clips the placeholder clips it too, instead of the page growing a horizontal scrollbar.
+            sx={{ alignItems: 'center', m: density === 'compact' ? 0 : 4, position: 'relative', ...props.sx }}
             {...(props?.className ? { className: props.className } : {})}
         >
-            <Box sx={{ textAlign: 'center', mb: 1 }}>{getSVGIcon(variant)}</Box>
-            <Stack spacing={1} sx={{ justifyContent: 'center', maxWidth: '340px', mb: 2 }}>
+            <Box sx={{ textAlign: 'center' }}>{getIcon(variant)}</Box>
+            <Stack spacing={1} sx={{ justifyContent: 'center', maxWidth: '340px' }}>
                 {labelsToShow?.header && (
                     <Typography variant="h6" sx={{ textAlign: 'center' }}>
                         {labelsToShow.header}
                     </Typography>
                 )}
                 {labelsToShow?.description && (
-                    <Typography variant="body1" sx={{ textAlign: 'center' }}>
+                    <Typography variant={density === 'compact' ? 'body2' : 'body1'} sx={{ textAlign: 'center' }}>
                         {labelsToShow.description}
                     </Typography>
                 )}
             </Stack>
             {getButtons(dataTestId)}
-            <Box sx={{ textAlign: 'center', marginTop: '30px' }}>
-                {labelsToShow?.footer && (
-                    <Typography variant="caption" sx={{ textAlign: 'center' }}>
-                        {labelsToShow.footer}
-                    </Typography>
-                )}
-            </Box>
+            {(density === 'standard' || labelsToShow?.footer) && (
+                <Box sx={{ textAlign: 'center' }}>
+                    {labelsToShow?.footer && (
+                        <Typography variant="caption" sx={{ textAlign: 'center' }}>
+                            {labelsToShow.footer}
+                        </Typography>
+                    )}
+                </Box>
+            )}
         </Stack>
     );
 }

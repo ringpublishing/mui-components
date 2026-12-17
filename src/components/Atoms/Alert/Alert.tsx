@@ -13,7 +13,6 @@ import {
 import { type Theme } from '@mui/material/styles';
 import classNames from 'classnames';
 import React from 'react';
-
 import { CommonComponentProps } from '../../../helpers/commonTypes.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
 import { getLucideSizeFromFontSize } from '../../../helpers/lucideSize.js';

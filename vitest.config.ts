@@ -25,6 +25,8 @@ export default defineConfig({
                         '@mui/material',
                         '@mui/material/styles',
                         '@mui/x-data-grid',
+                        // Bundled with the grid, so a component that reads the grid's private context gets the same one.
+                        '@mui/x-data-grid/internals',
                         '@mui/x-data-grid-pro',
                         '@mui/x-tree-view',
                         '@mui/x-date-pickers',

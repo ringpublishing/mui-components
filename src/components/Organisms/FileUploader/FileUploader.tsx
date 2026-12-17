@@ -1,5 +1,5 @@
 import React, { useRef, useState, useCallback, useId } from 'react';
-import { Box, Typography, Button, Collapse, Tooltip, CircularProgress, Link } from '@mui/material';
+import { Box, Typography, Button, Collapse, CircularProgress, Link } from '@mui/material';
 import { visuallyHidden } from '@mui/utils';
 import { ChevronDown, Info, X } from 'lucide-react';
 import type { RingFileUploaderOwnerState } from '@ringpublishing/mui-theme';
@@ -31,6 +31,7 @@ import { TextField } from '../../Molecules/TextField/TextField.js';
 import { RingLucideIcon } from '../../../helpers/RingLucideIcon.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
 import { WithOwnerDataTestId } from '../../../helpers/dataTestId.js';
+import { ScrollDismissTooltip } from '../../../helpers/ScrollDismissTooltip.js';
 
 const DEFAULT_LABELS = {
     filesUploaded: '{uploaded} of {total} files uploaded',
@@ -127,11 +128,11 @@ const SmallDropzoneContent: React.FC<DropzoneContentProps> = ({
                                 {labels.uploadButton}
                             </Link>
                             {labels.hint && (
-                                <Tooltip title={labels.hint} arrow={true} placement="top">
+                                <ScrollDismissTooltip title={labels.hint} arrow={true} placement="top">
                                     <HintIcon tabIndex={0} role="img" ownerState={ownerState}>
                                         <RingLucideIcon icon={Info} fontSize="inherit" />
                                     </HintIcon>
-                                </Tooltip>
+                                </ScrollDismissTooltip>
                             )}
                         </DropzoneLinkGroup>
                     </Typography>

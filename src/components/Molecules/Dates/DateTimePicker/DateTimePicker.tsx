@@ -1,12 +1,10 @@
 import React, { useRef } from 'react';
 import classNames from 'classnames';
-
 import type {} from '@mui/x-date-pickers/AdapterDayjs';
 import {
     DateTimePicker as MuiDateTimePicker,
     DateTimePickerProps as MuiDateTimePickerProps,
 } from '@mui/x-date-pickers-pro';
-
 import { Action } from '../../../../types.js';
 import { CommonComponentProps } from '../../../../helpers/commonTypes.js';
 import { ActionsWithClearIconButton } from '../ActionsWithClearIconButton.js';

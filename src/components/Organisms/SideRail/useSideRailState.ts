@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-
 import type { SideRailItem } from './SideRail.types.js';
 
 interface SideRailStateOptions {

@@ -22,14 +22,12 @@ import {
     PaperProps,
     SxProps,
     Theme,
-    Tooltip,
 } from '@mui/material';
 import { UniqueIdentifier } from '@dnd-kit/core';
 import useForkRef from '@mui/utils/useForkRef';
 import classNames from 'classnames';
 import { castArray, isEqual, isNil, omit } from 'lodash';
 import React, { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
-
 import { CommonComponentProps } from '../../../helpers/commonTypes.js';
 import { useNonDraggableRef } from '../../../helpers/hooks/useNonDraggableRef.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
@@ -37,12 +35,12 @@ import { DEFAULT_LUCIDE_ICON_SIZE } from '../../../helpers/lucideSize.js';
 import { resolveMoreActionsAriaLabel } from '../../../helpers/moreActionsAriaLabel.js';
 import { Action } from '../../../types.js';
 import { DEFAULT_PASTE_SEPARATORS, splitPastedText } from './pasteEntries.js';
-
 import { TextField, TextFieldProps } from '../TextField/TextField.js';
 import { Typography } from '../../Atoms/Typography/Typography.js';
 import { ActionBox } from '../ActionBox/ActionBox.js';
 import { SortableChips } from '../../internal/SortableChips.js';
 import { WithOwnerDataTestId } from '../../../helpers/dataTestId.js';
+import { ScrollDismissTooltip } from '../../../helpers/ScrollDismissTooltip.js';
 
 export type { AutocompleteChangeDetails } from '@mui/material';
 
@@ -368,7 +366,7 @@ function AutocompleteMenuListActionButton({
     onAnchorClick,
 }: AutocompleteMenuListActionButtonProps): React.JSX.Element {
     return (
-        <Tooltip title={action.disabledReason || action.label}>
+        <ScrollDismissTooltip title={action.disabledReason || action.label}>
             <Box sx={{ display: 'flex' }}>
                 <IconButton
                     ref={action.anchorRef}
@@ -402,7 +400,7 @@ function AutocompleteMenuListActionButton({
                     </Box>
                 </IconButton>
             </Box>
-        </Tooltip>
+        </ScrollDismissTooltip>
     );
 }
 
@@ -622,14 +620,14 @@ function SortableChipTag<Value>(props: { item: SortableChipItem<Value>; isDragAc
     const resolvedDeleteIcon = resolveChipDeleteIcon(deleteIcon);
 
     return (
-        <Tooltip title={isDragActive ? '' : item.label}>
+        <ScrollDismissTooltip title={isDragActive ? '' : item.label}>
             <Chip
                 {...chipProps}
                 deleteIcon={React.cloneElement(resolvedDeleteIcon as React.ReactElement<{ ref?: React.Ref<unknown> }>, {
                     ref: deleteIconRef.setRef,
                 })}
             />
-        </Tooltip>
+        </ScrollDismissTooltip>
     );
 }
 
@@ -727,9 +725,9 @@ const createRenderSelectedValue = <Value,>(
             const { deleteIcon, ...chipPropsWithoutDeleteIcon } = chipProps;
 
             return (
-                <Tooltip key={key} title={label}>
+                <ScrollDismissTooltip key={key} title={label}>
                     <Chip {...chipPropsWithoutDeleteIcon} deleteIcon={resolveChipDeleteIcon(deleteIcon)} />
-                </Tooltip>
+                </ScrollDismissTooltip>
             );
         });
     };
@@ -873,7 +871,7 @@ function AutocompleteInput({
 
     const actionButton =
         actions && actions.length === 1 ? (
-            <Tooltip title={actions[0].disabledReason || actions[0].label}>
+            <ScrollDismissTooltip title={actions[0].disabledReason || actions[0].label}>
                 <IconButton
                     aria-label={actions[0].label}
                     onClick={(event: React.MouseEvent<HTMLElement>): void => {
@@ -886,7 +884,7 @@ function AutocompleteInput({
                 >
                     {actions[0].icon}
                 </IconButton>
-            </Tooltip>
+            </ScrollDismissTooltip>
         ) : null;
 
     const moreVertButton =
@@ -918,7 +916,7 @@ function AutocompleteInput({
         // is not always a flex container, and there a block box takes a line of its own and a
         // baseline-aligned one pushes the buttons down.
         <Box sx={{ display: 'inline-flex', alignItems: 'center', verticalAlign: 'middle', p: '2px' }}>
-            <CircularProgress size={'1.125rem'} data-testid={`${dataTestId}-circular-progress`} />
+            <CircularProgress size="1.125rem" data-testid={`${dataTestId}-circular-progress`} />
         </Box>
     ) : null;
 

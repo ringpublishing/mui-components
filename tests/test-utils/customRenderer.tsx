@@ -7,8 +7,8 @@ import { ThemeConfig } from '../../src/index.js';
 
 const Providers: FunctionComponent<PropsWithChildren<unknown>> = ({ children }) => {
     return (
-        <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={'en'}>
-            <ThemeConfig mode={'light'}>{children}</ThemeConfig>
+        <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="en">
+            <ThemeConfig mode="light">{children}</ThemeConfig>
         </LocalizationProvider>
     );
 };

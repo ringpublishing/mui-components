@@ -1,10 +1,9 @@
 import React, { useCallback, useMemo } from 'react';
 import { Plus, EllipsisVertical, RotateCw, Minus } from 'lucide-react';
-import { alpha, Box, CircularProgress, IconButton, PopperProps, Theme, Tooltip } from '@mui/material';
+import { alpha, Box, CircularProgress, IconButton, PopperProps, Theme } from '@mui/material';
 import { TreeItem } from '@mui/x-tree-view';
 import { useQuery } from '@tanstack/react-query';
 import DOMPurify from 'dompurify';
-
 import { WithDataTestIdSuffix } from '../../../helpers/commonTypes.js';
 import { resolveItemDataTestId } from '../../../helpers/dataTestId.js';
 import { resolveMoreActionsAriaLabel } from '../../../helpers/moreActionsAriaLabel.js';
@@ -22,6 +21,7 @@ import {
 } from '../../internal/tree/treeShared.js';
 import { DataTreeCheckboxSlot } from './DataTreeCheckboxSlot.js';
 import { DataTreeColumn, DataTreeItem } from './DataTree.js';
+import { ScrollDismissTooltip } from '../../../helpers/ScrollDismissTooltip.js';
 
 function filterDataTreeItems(items: DataTreeItem[], query: string): DataTreeItem[] {
     return filterTreeItems(items, query, 'Ring-DataTree-matchedLabel');
@@ -361,7 +361,7 @@ export function DataTreeItemDynamicComponent(props: DataTreeItemDynamicComponent
                         ),
                     label: () => (
                         <>
-                            <Tooltip
+                            <ScrollDismissTooltip
                                 title={
                                     onDragAndDropEnd === undefined
                                         ? ''
@@ -386,7 +386,7 @@ export function DataTreeItemDynamicComponent(props: DataTreeItemDynamicComponent
                                         alwaysShowTooltip={alwaysShowTooltip}
                                         tooltipTitle={tooltipTitle ?? label}
                                         letterSpacing="0px"
-                                        variant={'body2'}
+                                        variant="body2"
                                         dangerouslySetInnerHTML={{ __html: sanitizedLabel }}
                                         sx={{
                                             width: columns?.length ? labelWidth : undefined,
@@ -411,7 +411,7 @@ export function DataTreeItemDynamicComponent(props: DataTreeItemDynamicComponent
                                         }}
                                     >
                                         {columns?.map((column) => (
-                                            <Typography key={column.name} width={column.width} variant={'body2'}>
+                                            <Typography key={column.name} width={column.width} variant="body2">
                                                 {props[column.name]}
                                             </Typography>
                                         ))}
@@ -425,7 +425,7 @@ export function DataTreeItemDynamicComponent(props: DataTreeItemDynamicComponent
                                             {rowActions && (
                                                 <IconButton
                                                     ref={actionBoxRef.setRef}
-                                                    size={'small'}
+                                                    size="small"
                                                     aria-label={resolveMoreActionsAriaLabel(rowActionsAriaLabel)}
                                                     onClick={(e): void => {
                                                         e.stopPropagation();
@@ -434,7 +434,7 @@ export function DataTreeItemDynamicComponent(props: DataTreeItemDynamicComponent
                                                 >
                                                     <EllipsisVertical
                                                         size={getLucideSizeFromFontSize('small')}
-                                                        className={'RingDataTree-itemRowActionButton'}
+                                                        className="RingDataTree-itemRowActionButton"
                                                     />
                                                     <ActionBox
                                                         actions={rowActions}
@@ -457,9 +457,9 @@ export function DataTreeItemDynamicComponent(props: DataTreeItemDynamicComponent
                                         </Box>
                                     )}
                                 </Box>
-                            </Tooltip>
+                            </ScrollDismissTooltip>
                             {dropLineUnderId === itemId ? (
-                                <span className={'ring-data-tree-item-drop-line-under'} />
+                                <span className="ring-data-tree-item-drop-line-under" />
                             ) : null}
                         </>
                     ),

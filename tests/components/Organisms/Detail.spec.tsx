@@ -2,7 +2,6 @@ import { afterEach, describe, expect, it, MockInstance, vi } from 'vitest';
 import { fireEvent, render, RenderOptions, RenderResult } from '@testing-library/react';
 import { Box, ThemeProvider } from '@mui/material';
 import { Globe } from 'lucide-react';
-
 import {
     Detail,
     DetailDescriptionItemFieldDescription,
@@ -64,7 +63,7 @@ describe('Detail', () => {
                         {
                             name: 'icons',
                             value: '',
-                            icon: [<Globe key={'0'} />, <Globe key={'1'} />],
+                            icon: [<Globe key="0" />, <Globe key="1" />],
                         },
                         {
                             name: 'Editable Field',

@@ -2,7 +2,6 @@ import { Component, ReactNode } from 'react';
 import { ThemeProvider } from '@mui/material';
 import { render, RenderResult } from '@testing-library/react';
 import { vi } from 'vitest';
-
 import type { DataTreeItem, SimpleTreeItem } from '../../../../src/index.js';
 
 type Library = typeof import('../../../../src/index.js');

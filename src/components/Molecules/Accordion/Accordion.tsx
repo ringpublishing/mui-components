@@ -44,7 +44,20 @@ const summaryContentSx: SxProps<Theme> = (theme) => ({
     },
 });
 
-export interface AccordionProps extends CommonComponentProps, Omit<MuiAccordionProps, 'sx' | 'children'> {
+/** Props of the header, the button that expands and collapses the content. */
+export interface AccordionSummarySlotProps {
+    /** Ref of the header, for example to move the focus to it. */
+    ref?: React.Ref<HTMLDivElement>;
+    /** `data-testid` of the header, in place of `ring-accordion[-<suffix>]-expand`. */
+    'data-testid'?: string;
+}
+
+/** The slot props of MUI's `Accordion`, and `summary` for the header. */
+export type AccordionSlotProps = NonNullable<MuiAccordionProps['slotProps']> & {
+    summary?: AccordionSummarySlotProps;
+};
+
+export interface AccordionProps extends CommonComponentProps, Omit<MuiAccordionProps, 'sx' | 'children' | 'slotProps'> {
     /**
      * Header content. A plain string is rendered as a `body1` label; pass nodes to compose
      * extra columns, the way MUI's own `AccordionSummary` takes arbitrary children.
@@ -59,6 +72,11 @@ export interface AccordionProps extends CommonComponentProps, Omit<MuiAccordionP
      * Button onClick event handler
      */
     buttonOnClick?: React.MouseEventHandler<HTMLButtonElement>;
+    /**
+     * Props of the parts of the accordion: those of MUI's `Accordion` (`heading`, `transition`, `region`, `root`), and
+     * `summary` with the `ref` and the `data-testid` of the header.
+     */
+    slotProps?: AccordionSlotProps;
 }
 
 export function Accordion(props: AccordionProps): React.JSX.Element {
@@ -70,8 +88,11 @@ export function Accordion(props: AccordionProps): React.JSX.Element {
         buttonOnClick,
         dataTestIdSuffix,
         disabled,
+        slotProps,
         ...otherProps
     } = props;
+    // `summary` is not a slot of MUI's `Accordion`, which gets the other slot props.
+    const { summary: summarySlotProps, ...accordionSlotProps } = slotProps ?? {};
 
     // There is no ideal place to put the test id, as we do not have access to the inner button of MuiAccordion.
     const dataTestId = useRingDataTestId('Accordion', dataTestIdSuffix);
@@ -92,9 +113,11 @@ export function Accordion(props: AccordionProps): React.JSX.Element {
             data-testid={dataTestId}
             disabled={disabled}
             {...otherProps}
+            slotProps={accordionSlotProps}
         >
             <AccordionSummary
-                data-testid={`${dataTestId}-expand`}
+                ref={summarySlotProps?.ref}
+                data-testid={summarySlotProps?.['data-testid'] ?? `${dataTestId}-expand`}
                 // The summary is a real `<button>`, so an action inside it would nest buttons.
                 // A div keeps `ButtonBase` semantics; the native button stays elsewhere because
                 // `ButtonBase` only gets `aria-disabled` and would still toggle.

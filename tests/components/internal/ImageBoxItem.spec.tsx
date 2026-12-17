@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-
 import { ImageBoxItem } from '../../../src/components/internal/BottomBar/ImageBoxItem.js';
 import { render, screen } from '../../test-utils/customRenderer.js';
 

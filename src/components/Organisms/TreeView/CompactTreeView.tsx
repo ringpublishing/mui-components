@@ -1,5 +1,4 @@
 import { SimpleTreeView } from '@mui/x-tree-view';
-
 import {
     CommonTreeViewProps,
     filterItems,
@@ -105,7 +104,7 @@ export const CompactTreeView = (props: CompactTreeViewProps): React.JSX.Element 
         >
             {withSearch && (
                 <SearchBoxField
-                    defaultValue={''}
+                    defaultValue=""
                     searchFunc={setSearch}
                     debounceTime={searchDebounceTime}
                     isBorderless={true}

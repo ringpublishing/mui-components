@@ -1,7 +1,6 @@
 import React, { useImperativeHandle } from 'react';
 import classNames from 'classnames';
 import { alpha, Box } from '@mui/material';
-
 import { Content, Editor, EditorProvider, Extension, Mark } from '@tiptap/react';
 import { Transaction } from '@tiptap/pm/state';
 import { Document } from '@tiptap/extension-document';
@@ -11,7 +10,6 @@ import { Bold } from '@tiptap/extension-bold';
 import { Italic } from '@tiptap/extension-italic';
 import { BulletList, OrderedList, ListItem } from '@tiptap/extension-list';
 import { UndoRedo } from '@tiptap/extensions';
-
 import { CommonComponentProps } from '../../../helpers/commonTypes.js';
 import { TextEditorMenu } from './TextEditorMenu.js';
 import Link from './Link.js';

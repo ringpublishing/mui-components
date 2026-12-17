@@ -33,9 +33,51 @@ exports[`MultimediaGrid > should render correctly with empty items 1`] = `
         <div
           class="MuiBox-root css"
         >
+          <div
+            class="ring-featuredicon MuiBox-root css"
+            data-testid="ring-placeholder-not_found-icon"
+          >
+            <div
+              aria-hidden="true"
+              class="MuiBox-root css"
+            >
+              <span
+                class="ring-lucide-icon MuiBox-root css"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-search-x"
+                  fill="none"
+                  height="1em"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="1em"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="m13.5 8.5-5 5"
+                  />
+                  <path
+                    d="m8.5 8.5 5 5"
+                  />
+                  <circle
+                    cx="11"
+                    cy="11"
+                    r="8"
+                  />
+                  <path
+                    d="m21 21-4.3-4.3"
+                  />
+                </svg>
+              </span>
+            </div>
+          </div>
           <img
             alt="Not found"
-            src="/src/components/Molecules/Placeholder/images/Not_found.svg"
+            class="MuiBox-root css"
           />
         </div>
         <div
@@ -159,9 +201,52 @@ exports[`MultimediaGrid empty and error states > should prioritize error state o
         <div
           class="MuiBox-root css"
         >
+          <div
+            class="ring-featuredicon MuiBox-root css"
+            data-testid="ring-placeholder-error_list-icon"
+          >
+            <div
+              aria-hidden="true"
+              class="MuiBox-root css"
+            >
+              <span
+                class="ring-lucide-icon MuiBox-root css"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-list-x"
+                  fill="none"
+                  height="1em"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="1em"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M16 5H3"
+                  />
+                  <path
+                    d="M11 12H3"
+                  />
+                  <path
+                    d="M16 19H3"
+                  />
+                  <path
+                    d="m15.5 9.5 5 5"
+                  />
+                  <path
+                    d="m20.5 9.5-5 5"
+                  />
+                </svg>
+              </span>
+            </div>
+          </div>
           <img
             alt="Error"
-            src="/src/components/Molecules/Placeholder/images/Error.svg"
+            class="MuiBox-root css"
           />
         </div>
         <div
@@ -203,9 +288,51 @@ exports[`MultimediaGrid empty and error states > should render empty state when 
         <div
           class="MuiBox-root css"
         >
+          <div
+            class="ring-featuredicon MuiBox-root css"
+            data-testid="ring-placeholder-not_found-icon"
+          >
+            <div
+              aria-hidden="true"
+              class="MuiBox-root css"
+            >
+              <span
+                class="ring-lucide-icon MuiBox-root css"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-search-x"
+                  fill="none"
+                  height="1em"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="1em"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="m13.5 8.5-5 5"
+                  />
+                  <path
+                    d="m8.5 8.5 5 5"
+                  />
+                  <circle
+                    cx="11"
+                    cy="11"
+                    r="8"
+                  />
+                  <path
+                    d="m21 21-4.3-4.3"
+                  />
+                </svg>
+              </span>
+            </div>
+          </div>
           <img
             alt="Not found"
-            src="/src/components/Molecules/Placeholder/images/Not_found.svg"
+            class="MuiBox-root css"
           />
         </div>
         <div
@@ -247,9 +374,52 @@ exports[`MultimediaGrid empty and error states > should render error state when 
         <div
           class="MuiBox-root css"
         >
+          <div
+            class="ring-featuredicon MuiBox-root css"
+            data-testid="ring-placeholder-error_list-icon"
+          >
+            <div
+              aria-hidden="true"
+              class="MuiBox-root css"
+            >
+              <span
+                class="ring-lucide-icon MuiBox-root css"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-list-x"
+                  fill="none"
+                  height="1em"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="1em"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M16 5H3"
+                  />
+                  <path
+                    d="M11 12H3"
+                  />
+                  <path
+                    d="M16 19H3"
+                  />
+                  <path
+                    d="m15.5 9.5 5 5"
+                  />
+                  <path
+                    d="m20.5 9.5-5 5"
+                  />
+                </svg>
+              </span>
+            </div>
+          </div>
           <img
             alt="Error"
-            src="/src/components/Molecules/Placeholder/images/Error.svg"
+            class="MuiBox-root css"
           />
         </div>
         <div

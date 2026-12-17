@@ -2,7 +2,6 @@ import React, { useId } from 'react';
 import { ListItem, type ListItemButtonProps } from '@mui/material';
 import type { RingNavigationMenuOwnerState } from '@ringpublishing/mui-theme';
 import classNames from 'classnames';
-
 import { CommonComponentProps } from '../../../helpers/commonTypes.js';
 import { WithRootDataTestIdOverride, resolveRootDataTestId } from '../../../helpers/dataTestId.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';

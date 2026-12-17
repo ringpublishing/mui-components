@@ -2,7 +2,6 @@ import React, { FunctionComponent, useEffect, useMemo } from 'react';
 import { Box, Collapse, Typography } from '@mui/material';
 import { ChevronUp } from 'lucide-react';
 import { GridRowId } from '@mui/x-data-grid';
-
 import type { MediaGridApi, MediaGridItemProps } from '../gridApi.types.js';
 import { RingLucideIcon } from '../../../helpers/RingLucideIcon.js';
 import { useBottomBarContext, BottomBarApiRef, BottomBarContextState } from './BottomBarContext.js';
@@ -128,7 +127,7 @@ function BottomBarContainer({ bottomBar, slotProps, dataTestId }: BottomBarConta
                     cursor: 'pointer',
                 }}
                 onClick={(): void => setIsHidden(!isHidden)}
-                borderRadius={'0 4px 0 0'}
+                borderRadius="0 4px 0 0"
             >
                 {label}
                 <RingLucideIcon

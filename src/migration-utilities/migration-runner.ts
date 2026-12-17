@@ -1,6 +1,5 @@
 import path from 'path';
 import * as readline from 'readline';
-
 import { MigrationContext, MigrationExecutor, MigrationPlan } from './types.js';
 
 function createReadlineInterface(): readline.Interface {

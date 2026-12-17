@@ -10,7 +10,6 @@ import {
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
 import type { RingSideRailClassKey, RingSideRailOwnerState } from '@ringpublishing/mui-theme';
-
 import {
     createRingSlotStyle,
     type RingSlot,

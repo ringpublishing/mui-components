@@ -4,10 +4,8 @@
 
 import React from 'react';
 import { PaletteMode } from '@mui/material';
-
 // Local mirror of Ring's MUI sub-module augmentations — see file for context.
 import './muiAugmentation.js';
-
 import {
     CommonLanguages,
     GetThemeOptions,

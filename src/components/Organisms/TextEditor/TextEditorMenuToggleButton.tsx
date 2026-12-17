@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { ToggleButton } from '@mui/material';
-
 import { Editor } from '@tiptap/core';
 import { useCurrentEditor } from '@tiptap/react';
 import { getLucideFontSize } from '../../../helpers/lucideSize.js';
@@ -57,7 +56,7 @@ export function TextEditorMenuToggleButton(props: TextEditorMenuToggleButtonProp
             selected={buttonActive}
             onClick={(): void => onClick(editor)}
             disabled={buttonDisabled}
-            size={'small'}
+            size="small"
             data-testid={dataTestId}
             sx={{
                 border: 'none',

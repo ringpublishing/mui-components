@@ -1,8 +1,7 @@
 import React, { MouseEvent, useEffect, useState } from 'react';
-import { Box, Button, ChipProps, IconButton, Link, Stack, type Theme, Tooltip } from '@mui/material';
+import { Box, Button, ChipProps, IconButton, Link, Stack, type Theme } from '@mui/material';
 import { X, Download, ZoomIn } from 'lucide-react';
 import classNames from 'classnames';
-
 import { formatDate } from '../../../helpers/formatDate.js';
 import { determineTextColorBasedOnBackground } from '../../../helpers/colors.js';
 import EditableText from '../../Atoms/EditableText/EditableText.js';
@@ -20,6 +19,7 @@ import { isImage } from '../../../helpers/types.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
 import { Typography } from '../../Atoms/Typography/Typography.js';
 import { tv } from '../../../helpers/typographyMode.js';
+import { ScrollDismissTooltip } from '../../../helpers/ScrollDismissTooltip.js';
 
 export const DETAIL_WIDTH = 340;
 
@@ -66,7 +66,7 @@ function renderMiddleEllipsis(value: string): React.JSX.Element {
     const tail = characters.slice(splitAt).join('');
 
     return (
-        <Tooltip title={value} placement="bottom-start">
+        <ScrollDismissTooltip title={value} placement="bottom-start">
             <Box component="span" sx={{ display: 'flex', minWidth: 0, maxWidth: '100%', whiteSpace: 'nowrap' }}>
                 <Box component="span" sx={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {head}
@@ -75,7 +75,7 @@ function renderMiddleEllipsis(value: string): React.JSX.Element {
                     {tail}
                 </Box>
             </Box>
-        </Tooltip>
+        </ScrollDismissTooltip>
     );
 }
 
@@ -478,7 +478,7 @@ export function Detail(props: DetailProps): React.JSX.Element {
                     enableOverflow={true}
                     alwaysShowTooltip={sectionField.alwaysShowTooltip}
                     tooltipTitle={sectionField.tooltipTitle}
-                    variant={'caption'}
+                    variant="caption"
                     sx={{
                         color: (theme) => theme.palette.text.secondary,
                         width: verticalLayout ? '100%' : '40%',
@@ -507,7 +507,7 @@ export function Detail(props: DetailProps): React.JSX.Element {
                                         ...VALUE_SX,
                                     }}
                                 >
-                                    {/*if there is no value, display '-' unless there is icon or array of icons*/}
+                                    {/* if there is no value, display '-' unless there is icon or array of icons */}
                                     {truncateMiddle && displayValue
                                         ? renderMiddleEllipsis(displayValue)
                                         : displayValue || (sectionField.icon ? '' : '-')}
@@ -602,7 +602,7 @@ export function Detail(props: DetailProps): React.JSX.Element {
                             }}
                             gap={1}
                         >
-                            <Typography variant={'subtitle2'} component={'span'}>
+                            <Typography variant="subtitle2" component="span">
                                 {section.sectionTitle}
                             </Typography>
                             {section.fields.map((sectionField, index) => renderField(sectionField, index))}
@@ -610,7 +610,7 @@ export function Detail(props: DetailProps): React.JSX.Element {
                     );
                 })}
                 {slots?.afterDescriptionItems && <Box sx={{ my: 2 }}>{slots.afterDescriptionItems}</Box>}
-                <Stack direction={'column'} gap={1}>
+                <Stack direction="column" gap={1}>
                     {bottomActions
                         ?.filter((item) => item.url || item.onClick)
                         .map((item, index) => {
@@ -624,9 +624,9 @@ export function Detail(props: DetailProps): React.JSX.Element {
                                 <Button
                                     key={item.name}
                                     data-testid={`${dataTestId}-bottom-action-${index}`}
-                                    variant={'text'}
-                                    color={'inherit'}
-                                    size={'medium'}
+                                    variant="text"
+                                    color="inherit"
+                                    size="medium"
                                     {...(disabledReason
                                         ? getFocusableDisabledProps()
                                         : { disabled: item.disabled, onClick })}
@@ -645,11 +645,11 @@ export function Detail(props: DetailProps): React.JSX.Element {
                             );
 
                             return (
-                                <Stack direction={'row'} justifyContent={'flex-start'} key={item.name}>
+                                <Stack direction="row" justifyContent="flex-start" key={item.name}>
                                     {disabledReason ? (
-                                        <Tooltip title={disabledReason} describeChild={true}>
+                                        <ScrollDismissTooltip title={disabledReason} describeChild={true}>
                                             {button}
-                                        </Tooltip>
+                                        </ScrollDismissTooltip>
                                     ) : (
                                         button
                                     )}
@@ -685,7 +685,7 @@ export function DescriptionField(props: DetailDescriptionItemFieldDescription): 
                 enableOverflow={true}
                 alwaysShowTooltip={alwaysShowTooltip}
                 tooltipTitle={tooltipTitle}
-                variant={'caption'}
+                variant="caption"
                 sx={{
                     color: (theme) => theme.palette.text.secondary,
                     width: verticalLayout ? '100%' : '40%',
@@ -759,7 +759,7 @@ export function EditableField(props: DetailDescriptionItemFieldEditable): React.
                 enableOverflow={true}
                 alwaysShowTooltip={alwaysShowTooltip}
                 tooltipTitle={tooltipTitle}
-                variant={'caption'}
+                variant="caption"
                 sx={{
                     color: (theme): string => theme.palette.text.secondary,
                     width: verticalLayout ? '100%' : '40%',
@@ -944,7 +944,7 @@ function DetailMainBottomIcons(props: DetailMediaProps): React.JSX.Element {
         (bottomIcons?.map((icon, index) => {
             if (icon.type !== 'chip') {
                 return (
-                    <Tooltip
+                    <ScrollDismissTooltip
                         title={(icon.disabled && icon.disabledReason) || icon?.tooltip}
                         describeChild={Boolean(icon.disabled && icon.disabledReason)}
                         key={icon.tooltip || index}
@@ -972,7 +972,7 @@ function DetailMainBottomIcons(props: DetailMediaProps): React.JSX.Element {
                         >
                             {icon.icon}
                         </IconButton>
-                    </Tooltip>
+                    </ScrollDismissTooltip>
                 );
             }
 

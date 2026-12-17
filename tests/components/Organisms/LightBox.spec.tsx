@@ -2,7 +2,6 @@ import { vi, describe, it, expect, beforeEach } from 'vitest';
 import { RenderResult, act, render } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { ThemeProvider } from '@mui/material';
-
 import { LightBox, LightBoxProps, getCreatedTheme } from '../../../src/index.js';
 
 describe('Components: LightBox', () => {

@@ -2,7 +2,6 @@
 // this file only needs the augmentation, and a side-effect import would pull MUI X into the
 // runtime bundle of every consumer that imports `FiltersWrapper`.
 import type {} from '@mui/x-date-pickers/themeAugmentation';
-
 import { ButtonOwnProps, Components, Theme } from '@mui/material';
 
 export enum VariantEnum {

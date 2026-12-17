@@ -1,9 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback, FunctionComponent } from 'react';
 import classNames from 'classnames';
-
 import { AppBar, Box, Drawer, DrawerProps, IconButton, Stack, useTheme, useMediaQuery } from '@mui/material';
 import { X, ListFilter, Info, EllipsisVertical } from 'lucide-react';
-
 import { Action } from '../../../types.js';
 import { CommonComponentProps } from '../../../helpers/commonTypes.js';
 import { SearchBar, SearchBarProps } from '../../Molecules/SearchBar/SearchBar.js';
@@ -408,7 +406,7 @@ export function DataViewComponent(props: DataViewProps): React.JSX.Element {
         ...(menuActions.length > 0
             ? [
                   <IconButton
-                      key={'menu-actions'}
+                      key="menu-actions"
                       ref={moreActionsButtonRef}
                       aria-label={resolveMoreActionsAriaLabel(slotProps?.top?.menuActionsAriaLabel)}
                       data-testid={`${dataTestId}-actions`}
@@ -425,7 +423,7 @@ export function DataViewComponent(props: DataViewProps): React.JSX.Element {
         ...(!isMobile && hasRightDetail
             ? [
                   <IconButton
-                      key={'right-slot-open'}
+                      key="right-slot-open"
                       data-testid={`${dataTestId}-toggle-right-slot`}
                       onClick={(): void => handleSetRightSlotOpen(!rightSlotOpen)}
                       aria-label={rightSlotOpen ? 'Close details' : 'Open details'}
@@ -472,7 +470,7 @@ export function DataViewComponent(props: DataViewProps): React.JSX.Element {
                     ) : (
                         dataViewState.isLeftSlotOpen && (
                             <Stack
-                                direction={'row'}
+                                direction="row"
                                 sx={{
                                     borderRightStyle: 'solid',
                                     borderWidth: '1px',
@@ -483,7 +481,7 @@ export function DataViewComponent(props: DataViewProps): React.JSX.Element {
                                     {slots.left}
                                     {leftSlotDynamicWidthEnabled && (
                                         <Box
-                                            id={'resize'}
+                                            id="resize"
                                             onMouseDown={handleLeftSlotResize}
                                             sx={{
                                                 position: 'absolute',
@@ -501,7 +499,7 @@ export function DataViewComponent(props: DataViewProps): React.JSX.Element {
                         )
                     ))}
                 <Stack
-                    direction={'column'}
+                    direction="column"
                     ref={mainSlotContainerRef}
                     sx={{
                         width: !isMobile
@@ -537,7 +535,7 @@ export function DataViewComponent(props: DataViewProps): React.JSX.Element {
             {hasRightDetail &&
                 (dataViewState.isMobile ? (
                     <RingDrawer
-                        anchor={'right'}
+                        anchor="right"
                         open={isMobileRightSlotOpen}
                         onClose={(): void => {
                             setMobileRightSlotOpen(false);

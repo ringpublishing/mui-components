@@ -67,7 +67,7 @@ export function SimpleTreeItemDynamicComponent(props: SimpleTreeItemDynamicCompo
     } = useQuery<SimpleTreeItem[]>({
         queryKey: ['simpleTreeItem', instanceId, itemId],
         queryFn: () => {
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- query is enabled only when loadItems exists
+            // The query is enabled only when `loadItems` is a function.
             const result = loadItems!(item);
 
             return Promise.resolve(result);

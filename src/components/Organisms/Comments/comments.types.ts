@@ -1,5 +1,6 @@
 import { CommonComponentProps, WithDataTestIdSuffix } from '../../../helpers/commonTypes.js';
 
+/** @deprecated Use `Comments2CommentProps` with `Comments2` instead. */
 export interface CommentProps {
     id: string | number;
     text: string;
@@ -13,6 +14,7 @@ export interface CommentItemProps {
     comment: CommentProps;
 }
 
+/** @deprecated Use `Comments2Props` with `Comments2` instead. */
 export interface CommentsProps extends CommonComponentProps, WithDataTestIdSuffix {
     initialComments: CommentProps[];
     labels: CommentsLabels;
@@ -23,6 +25,7 @@ export interface CommentsProps extends CommonComponentProps, WithDataTestIdSuffi
     onAdd?: OnAddType;
 }
 
+/** @deprecated Use `Comments2Labels` with `Comments2` instead. */
 export interface CommentsLabels extends CommentsActionsLabels {
     placeholder: string;
     editing: string;
@@ -55,8 +58,11 @@ export interface CommentsContextProps extends WithDataTestIdSuffix {
 
 export type CommentsContext = CommentsContextProps | undefined;
 
+/** @deprecated Use `Comments2OnDeleteType` with `Comments2` instead. */
 export type OnDeleteType = (id: CommentIdProp, api: OnDeleteApi) => Promise<void>;
+/** @deprecated Use `Comments2OnUpdateType` with `Comments2` instead. */
 export type OnUpdateType = (id: CommentIdProp, text: string, api: OnUpdateApi) => Promise<void>;
+/** @deprecated Use `Comments2OnAddType` with `Comments2` instead. */
 export type OnAddType = (text: string, api: OnAddApi) => Promise<void>;
 
 export type AddCommentType = (text: string) => Promise<HandlerResponseType>;
@@ -74,21 +80,25 @@ export interface HandlerResponseType {
     errorMessage: string;
 }
 
+/** @deprecated Use `Comments2OnDeleteApi` with `Comments2` instead. */
 export interface OnDeleteApi {
     deleteComment: () => void;
     setError: (errorMessage: string) => void;
 }
 
+/** @deprecated Use `Comments2OnUpdateApi` with `Comments2` instead. */
 export interface OnUpdateApi {
     updateComment: (updatedData: Partial<CommentProps>) => void;
     setError: (errorMessage: string) => void;
 }
 
+/** @deprecated Use `Comments2OnAddApi` with `Comments2` instead. */
 export interface OnAddApi {
     addComment: (comment: CommentProps) => void;
     setError: (errorMessage: string) => void;
 }
 
+/** @deprecated Use `Comments2CommentIdProp` with `Comments2` instead. */
 export type CommentIdProp = string | number | null;
 
 export interface CommentActionsProps {
@@ -100,6 +110,7 @@ export interface CommentActionsProps {
     dataTestId: string;
 }
 
+/** @deprecated Use `Comments2ActionsLabels` with `Comments2` instead. */
 export interface CommentsActionsLabels {
     cancel: string;
     add: string;

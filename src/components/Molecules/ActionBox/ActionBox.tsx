@@ -1,7 +1,6 @@
 import React, { RefObject, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import classNames from 'classnames';
-
 import {
     BackdropProps,
     Box,
@@ -16,13 +15,11 @@ import {
     Stack,
     SxProps,
     Theme,
-    Tooltip,
     TooltipProps,
     useTheme,
     useMediaQuery,
 } from '@mui/material';
 import { MapPin } from 'lucide-react';
-
 import { Action } from '../../../types.js';
 import { CommonComponentProps } from '../../../helpers/commonTypes.js';
 import { RingLucideIcon } from '../../../helpers/RingLucideIcon.js';
@@ -34,6 +31,7 @@ import {
 } from '../../../helpers/dataTestId.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
 import { determinePopoverPositions } from './popoverPositions.js';
+import { ScrollDismissTooltip } from '../../../helpers/ScrollDismissTooltip.js';
 
 export interface ActionBoxItem extends Action, WithItemDataTestId {
     /**
@@ -420,13 +418,13 @@ function ActionBoxMenuItem(props: ActionBoxMenuItemProps): React.JSX.Element {
 
     // `describeChild`: the reason describes the item; by default Tooltip would make it the item's name.
     return (
-        <Tooltip
+        <ScrollDismissTooltip
             title={disabledReason ?? action.label}
             placement={tooltipPlacement}
             describeChild={true}
             slotProps={TOOLTIP_SLOT_PROPS}
         >
             {menuItem}
-        </Tooltip>
+        </ScrollDismissTooltip>
     );
 }

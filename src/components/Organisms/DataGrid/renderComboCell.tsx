@@ -7,7 +7,6 @@ import {
     Typography,
     Chip,
     ChipProps,
-    Tooltip,
     useTheme,
     SxProps,
     IconOwnProps,
@@ -29,6 +28,7 @@ import { FeaturedIcon } from '../../Atoms/FeaturedIcon/FeaturedIcon.js';
 import { mediaFrameFill } from '../../../helpers/mediaFrameFill.js';
 import { useCellDataTestId } from './dataGridTestIdContext.js';
 import { getCellViewMode, prepareChips } from './helpers.js';
+import { ScrollDismissTooltip } from '../../../helpers/ScrollDismissTooltip.js';
 
 export type ComboCellChips = string | string[] | Omit<ChipProps, 'size'>[];
 
@@ -152,7 +152,7 @@ export function renderComboCell<T extends ComboCellProps>(params: GridRenderCell
                     lineHeight: theme.typography.body2.lineHeight,
                 }}
             >
-                {/*if view mode is small or image url and show placeholder are falsy do not render image/placeholder*/}
+                {/* if view mode is small or image url and show placeholder are falsy do not render image/placeholder */}
                 {viewMode === 'small' || (!imageUrl && !showPlaceholder) ? null : (!imageUrl && showPlaceholder) || // if no image url and show placeholder is true or error loading image render placeholder, otherwise render image
                   errorLoadingImage ? (
                     <Box
@@ -229,11 +229,11 @@ export function renderComboCell<T extends ComboCellProps>(params: GridRenderCell
                         <>
                             {caption && (
                                 <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', textWrap: 'nowrap' }}>
-                                    <Tooltip title={caption}>
+                                    <ScrollDismissTooltip title={caption}>
                                         <Typography variant="caption" color="text.secondary">
                                             {caption}
                                         </Typography>
-                                    </Tooltip>
+                                    </ScrollDismissTooltip>
                                 </Box>
                             )}
                             {/* The first three chips render inline; the `+N` chip opens the rest as a menu,

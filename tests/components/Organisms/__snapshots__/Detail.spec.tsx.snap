@@ -675,9 +675,43 @@ exports[`Detail > should show placeholder when empty is true 1`] = `
       <div
         class="MuiBox-root css"
       >
+        <div
+          class="ring-featuredicon MuiBox-root css"
+          data-testid="ring-placeholder-detail-empty-icon"
+        >
+          <div
+            aria-hidden="true"
+            class="MuiBox-root css"
+          >
+            <span
+              class="ring-lucide-icon MuiBox-root css"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-square-mouse-pointer lucide-inspect"
+                fill="none"
+                height="1em"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="1em"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M12.034 12.681a.498.498 0 0 1 .647-.647l9 3.5a.5.5 0 0 1-.033.943l-3.444 1.068a1 1 0 0 0-.66.66l-1.067 3.443a.5.5 0 0 1-.943.033z"
+                />
+                <path
+                  d="M21 11V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h6"
+                />
+              </svg>
+            </span>
+          </div>
+        </div>
         <img
           alt="Empty"
-          src="/src/components/Molecules/Placeholder/images/Empty.svg"
+          class="MuiBox-root css"
         />
       </div>
       <div

@@ -1,5 +1,4 @@
 import React from 'react';
-
 import { CommentItem } from './CommentItem.js';
 import { useComments } from './CommentsContextApi.js';
 import type { CommentProps } from './comments.types.js';

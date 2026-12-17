@@ -1,6 +1,7 @@
 import { vi, describe, it, expect } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { Typography } from '@mui/material';
+import { createRef } from 'react';
 import { Accordion, AccordionProps } from '../../../src/index.js';
 
 describe('Component: Accordion', () => {
@@ -125,6 +126,34 @@ describe('Component: Accordion', () => {
         expect(summary.tagName).toBe('BUTTON');
         expect(summary).toHaveProperty('disabled', true);
         expect(screen.queryByTestId('ring-accordion-button')).toBeNull();
+    });
+
+    it('should give the summary the ref and the data-testid of slotProps.summary and pass the other slot props on', () => {
+        const summaryRef = createRef<HTMLDivElement>();
+
+        render(
+            <Accordion
+                label="Accordion"
+                slotProps={{
+                    summary: { ref: summaryRef, 'data-testid': 'custom-summary' },
+                    transition: { unmountOnExit: true },
+                }}
+            >
+                <div>Opened accordion</div>
+            </Accordion>,
+        );
+
+        const summary = screen.getByTestId('custom-summary');
+
+        expect(summaryRef.current).toBe(summary);
+        expect(summary.getAttribute('aria-expanded')).toBe('false');
+        expect(screen.queryByTestId('ring-accordion-expand')).toBeNull();
+        // `unmountOnExit` reached the transition: the collapsed content is not rendered.
+        expect(screen.queryByText('Opened accordion')).toBeNull();
+
+        fireEvent.click(summary);
+
+        expect(screen.getByText('Opened accordion')).toBeTruthy();
     });
 
     it('should correctly render borderless', () => {

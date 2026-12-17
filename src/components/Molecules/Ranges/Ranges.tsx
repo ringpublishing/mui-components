@@ -6,7 +6,7 @@ import { CommonComponentProps } from '../../../helpers/commonTypes.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
 
 export interface RangesOption {
-    //eslint-disable-next-line @typescript-eslint/no-explicit-any
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     value: any;
     label: string;
     order: number;
@@ -148,7 +148,7 @@ export function Ranges(props: RangesProps): React.JSX.Element {
                             rangeDefinitions={rangeDefinitions}
                             appliedRanges={appliedRanges}
                             onChangeRange={(newCode, range, isError): void => {
-                                let newAppliedRanges: Ranges = {};
+                                let newAppliedRanges: Ranges;
 
                                 if (newCode !== code) {
                                     const keys = Object.keys(appliedRanges).filter((k) => k !== code);
@@ -169,9 +169,9 @@ export function Ranges(props: RangesProps): React.JSX.Element {
                             labels={labels}
                         />
                         <Button
-                            size={'small'}
-                            color={'primary'}
-                            variant={'text'}
+                            size="small"
+                            color="primary"
+                            variant="text"
                             sx={{ width: '30px', marginTop: 1 }}
                             onClick={(): void => {
                                 const newAppliedRanges = { ...appliedRanges };
@@ -199,7 +199,7 @@ export function Ranges(props: RangesProps): React.JSX.Element {
                 ))}
             {showEmptyRange && (
                 <SingleRange
-                    code={''}
+                    code=""
                     dataTestIdSuffix={dataTestIdSuffix}
                     range={undefined}
                     rangeDefinitions={rangeDefinitions}
@@ -218,9 +218,9 @@ export function Ranges(props: RangesProps): React.JSX.Element {
             )}
             {showAddRangeButton && !showEmptyRange && (
                 <Button
-                    size={'small'}
-                    variant={'outlined'}
-                    color={'primary'}
+                    size="small"
+                    variant="outlined"
+                    color="primary"
                     onClick={(): void => setShowEmptyRange(true)}
                     sx={{ width: '100%' }}
                 >

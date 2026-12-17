@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-
 import { getLocale, formatDate } from '../../src/helpers/formatDate.js';
 
 describe('formatDate', () => {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Tooltip } from '../../../src/components/Atoms/Tooltip/Tooltip.js';
 import { Button } from '@mui/material';
 
@@ -121,5 +121,21 @@ describe('Tooltip', () => {
 
         expect(element.classList.contains('ring-tooltip')).toBe(true);
         expect(element.classList.contains('my-custom-class')).toBe(true);
+    });
+
+    it('closes when a container holding its anchor scrolls', async () => {
+        render(
+            <div data-testid="list" style={{ height: 40, overflow: 'auto' }}>
+                <Tooltip title="My tooltip title">{triggerElement}</Tooltip>
+            </div>,
+        );
+        fireEvent.mouseOver(screen.getByText('Hover me'));
+        await screen.findByRole('tooltip');
+
+        act(() => {
+            fireEvent.scroll(screen.getByTestId('list'));
+        });
+
+        await waitFor(() => expect(screen.queryByRole('tooltip')).toBeNull());
     });
 });

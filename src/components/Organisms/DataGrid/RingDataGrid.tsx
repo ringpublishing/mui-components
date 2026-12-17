@@ -26,6 +26,8 @@ import { useBottomBarContext } from '../../internal/BottomBar/BottomBarContext.j
 import { FilterChip, FilterChipGroup } from '../../internal/FilterChipGroup.js';
 import { DataGridTestIdProvider, useRowDataTestId } from './dataGridTestIdContext.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
+import { MeasuredOverlay } from './MeasuredOverlay.js';
+import { RefreshEmptyGridDimensions } from './RefreshEmptyGridDimensions.js';
 
 export interface RingGridInitialState extends GridInitialState {
     autoRefreshEnabled?: boolean;
@@ -95,6 +97,8 @@ export interface BulkOperationCallbackParams {
      */
     excluded: GridRowId[];
 }
+
+type GridPropsAffectingBulkActions = Pick<DataGridProProps, 'onRowSelectionModelChange' | 'rowSelectionModel'>;
 
 export interface RingDataGridProps extends DataGridProProps {
     /**
@@ -235,6 +239,14 @@ export interface RingDataGridProps extends DataGridProProps {
      * `itemDataTestIdSuffix`.
      */
     getRowDataTestId?: (row: GridRowModel, index: number) => string | undefined;
+
+    /**
+     * Makes an empty grid exactly as tall as its placeholder (no rows, no results or error), instead of two rows
+     * with a scrollbar, when the grid sizes to its content; a grid that fills a taller parent keeps filling it.
+     * Has no effect on a `noRowsOverlay` or `noResultsOverlay` passed in `slots`.
+     * @default false
+     */
+    fitEmptyToPlaceholder?: boolean;
 }
 
 export function RingDataGrid(props: RingDataGridProps): React.JSX.Element {
@@ -254,6 +266,7 @@ export function RingDataGrid(props: RingDataGridProps): React.JSX.Element {
         placeholderLabels,
         dataTestIdSuffix,
         getRowDataTestId,
+        fitEmptyToPlaceholder = false,
         ...restProps
     } = props;
 
@@ -295,6 +308,7 @@ export function RingDataGrid(props: RingDataGridProps): React.JSX.Element {
         ids: new Set(),
     });
     const [allSelected, setAllSelected] = useState(false);
+    const [placeholderHeight, setPlaceholderHeight] = useState<number | null>(null);
 
     const handleRowSelectionStateChange = (newSelection: GridRowSelectionModel) => {
         setRowSelectionModel(newSelection);
@@ -385,7 +399,7 @@ export function RingDataGrid(props: RingDataGridProps): React.JSX.Element {
     );
 
     const handleRowSelectionModelChange = useCallback(
-        (newSelection: GridRowSelectionModel, details: GridCallbackDetails): void => {
+        (newSelection: GridRowSelectionModel): void => {
             if (!apiRef.current) {
                 return;
             }
@@ -464,8 +478,8 @@ export function RingDataGrid(props: RingDataGridProps): React.JSX.Element {
         gridProps.checkboxSelection = true;
     }
 
-    const getGridPropsAffectingBulkActions = () => {
-        const gridPropsAffectingBulkActions = {
+    const getGridPropsAffectingBulkActions = (): GridPropsAffectingBulkActions => {
+        const gridPropsAffectingBulkActions: GridPropsAffectingBulkActions = {
             onRowSelectionModelChange: handleRowSelectionModelChange,
             rowSelectionModel: gridProps?.rowSelectionModel || rowSelectionModel,
         };
@@ -509,6 +523,21 @@ export function RingDataGrid(props: RingDataGridProps): React.JSX.Element {
         return gridProps.columns;
     }, [disableSelectAllCheckbox, gridProps.columns]);
 
+    const wrapEmptyOverlay = (placeholder: React.JSX.Element): React.JSX.Element => {
+        const overlay = (
+            <>
+                <RefreshEmptyGridDimensions />
+                {placeholder}
+            </>
+        );
+
+        return fitEmptyToPlaceholder ? (
+            <MeasuredOverlay onHeight={setPlaceholderHeight}>{overlay}</MeasuredOverlay>
+        ) : (
+            overlay
+        );
+    };
+
     return (
         <DataGridTestIdProvider value={testIdContext}>
             <FilterChipGroup chips={filterChips?.chips} onDeleteAll={filterChips?.onDeleteAll} />
@@ -527,6 +556,10 @@ export function RingDataGrid(props: RingDataGridProps): React.JSX.Element {
                 {...getGridPropsAffectingBulkActions()}
                 onRowCountChange={handleCountChange}
                 sx={{
+                    // MUI sizes the overlay of a grid without rows from this variable; it defaults to two rows.
+                    ...(fitEmptyToPlaceholder && placeholderHeight
+                        ? { '--DataGrid-overlayHeight': `${placeholderHeight}px` }
+                        : {}),
                     '.MuiDataGrid-overlayWrapperInner':
                         gridProps.loading || gridProps.rows?.length
                             ? { height: '8px !important' }
@@ -538,11 +571,14 @@ export function RingDataGrid(props: RingDataGridProps): React.JSX.Element {
                 keepNonExistentRowsSelected={true}
                 showToolbar={showRingToolbar}
                 slots={{
-                    noResultsOverlay: () => (
-                        <Placeholder variant={PlaceholderVariant.NOT_FOUND} labels={placeholderLabels?.empty} />
-                    ),
+                    noResultsOverlay: () =>
+                        wrapEmptyOverlay(
+                            <Placeholder variant={PlaceholderVariant.NOT_FOUND} labels={placeholderLabels?.empty} />,
+                        ),
                     noRowsOverlay: () =>
-                        CustomNoRowsOverlay(error, language, props?.refreshCallback, placeholderLabels),
+                        wrapEmptyOverlay(
+                            CustomNoRowsOverlay(error, language, props?.refreshCallback, placeholderLabels),
+                        ),
                     loadingOverlay: () => (
                         <GridOverlay sx={{ justifyContent: 'flex-start' }}>
                             <div role="row" style={{ width: '100%' }}>

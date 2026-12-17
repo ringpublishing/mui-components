@@ -1,10 +1,10 @@
 import React, { useId } from 'react';
-import { Badge, Tooltip, type TabProps } from '@mui/material';
+import { Badge, type TabProps } from '@mui/material';
 import type { RingSideRailOwnerState } from '@ringpublishing/mui-theme';
-
 import { RingLucideIcon } from '../../../../helpers/RingLucideIcon.js';
 import type { SideRailItem } from '../SideRail.types.js';
 import { SideRailItemRoot } from './slots.js';
+import { ScrollDismissTooltip } from '../../../../helpers/ScrollDismissTooltip.js';
 
 export interface SideRailTabProps extends Omit<TabProps, 'onClick' | 'children'> {
     item: SideRailItem;
@@ -78,7 +78,7 @@ export function SideRailTab(props: SideRailTabProps): React.JSX.Element {
     const name = !icon && initials ? `${label}, ${initials}` : label;
 
     return (
-        <Tooltip title={description ?? label} placement="left" arrow={true}>
+        <ScrollDismissTooltip title={description ?? label} placement="left" arrow={true}>
             <SideRailItemRoot
                 {...tabProps}
                 ownerState={{
@@ -124,6 +124,6 @@ export function SideRailTab(props: SideRailTabProps): React.JSX.Element {
                 }}
                 onKeyDown={moveFocus}
             />
-        </Tooltip>
+        </ScrollDismissTooltip>
     );
 }

@@ -1,11 +1,12 @@
 import { X, Search } from 'lucide-react';
-import { IconButton, InputAdornment, OutlinedInput, Tooltip } from '@mui/material';
+import { IconButton, InputAdornment, OutlinedInput } from '@mui/material';
 import classNames from 'classnames';
 import { debounce } from 'lodash';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CommonComponentProps } from '../../../helpers/commonTypes.js';
 import { RingLucideIcon } from '../../../helpers/RingLucideIcon.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
+import { ScrollDismissTooltip } from '../../../helpers/ScrollDismissTooltip.js';
 
 export interface SearchBoxBaseProps extends CommonComponentProps {
     /**
@@ -170,7 +171,7 @@ export function SearchBoxField(props: SearchBoxFieldProps): React.JSX.Element {
                 <InputAdornment position="start">
                     <RingLucideIcon
                         icon={Search}
-                        fontSize={'small'}
+                        fontSize="small"
                         onClick={handleIconClick}
                         data-testid={`${dataTestId}-search`}
                         sx={{
@@ -184,7 +185,7 @@ export function SearchBoxField(props: SearchBoxFieldProps): React.JSX.Element {
             endAdornment={
                 withClearButton &&
                 hasValue && (
-                    <Tooltip title={labels.clear || ''} placement="bottom">
+                    <ScrollDismissTooltip title={labels.clear || ''} placement="bottom">
                         <IconButton
                             aria-label={labels.clear || 'Clear'}
                             onClick={handleClear}
@@ -192,11 +193,11 @@ export function SearchBoxField(props: SearchBoxFieldProps): React.JSX.Element {
                         >
                             <RingLucideIcon
                                 icon={X}
-                                fontSize={'small'}
+                                fontSize="small"
                                 sx={{ color: 'text.secondary', ':hover': { color: 'text.primary' } }}
                             />
                         </IconButton>
-                    </Tooltip>
+                    </ScrollDismissTooltip>
                 )
             }
             sx={[FIELD_SX, isBorderless && BORDERLESS_SX, ...(Array.isArray(sx) ? sx : [sx])]}

@@ -15,6 +15,7 @@ export const defaultValues = {
     disableCreatePanel: false,
 };
 
+/** @deprecated Use `Comments2` instead. */
 export const Comments: React.FC<CommentsProps> = (props) => {
     const {
         sx,

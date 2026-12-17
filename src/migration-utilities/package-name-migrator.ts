@@ -1,5 +1,4 @@
 import { readFileSync, writeFileSync } from 'fs';
-
 import { findFiles, SOURCE_FILE_EXTENSIONS } from './file-walker.js';
 
 function escapeRegex(value: string): string {

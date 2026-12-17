@@ -18,12 +18,10 @@ import {
     SelectChangeEvent,
     Stack,
     Theme,
-    Tooltip,
     Typography,
     useMediaQuery,
     useTheme,
 } from '@mui/material';
-
 import { getLucideSizeFromFontSize } from '../../../helpers/lucideSize.js';
 import { RingDataGridProps, RingDataGridToolbarSortField } from './RingDataGrid.js';
 import { BulkOperationAction } from '../MultimediaGrid/DataToolbar.js';
@@ -33,6 +31,7 @@ import { useDataViewContext } from '../../internal/DataViewContext.js';
 import { SelectChevronDown } from '../../internal/SelectChevronDown.js';
 import { resolveItemDataTestId } from '../../../helpers/dataTestId.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
+import { ScrollDismissTooltip } from '../../../helpers/ScrollDismissTooltip.js';
 
 type headerSelectionCheckboxChangeCustomParams = { value: boolean };
 declare module '@mui/x-data-grid' {
@@ -291,10 +290,10 @@ export const RingDataGridToolbar: React.FC<RingDataGridToolbarProps> = (props): 
 
     const renderBulkActions = (): React.JSX.Element => {
         return (
-            <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'} flexGrow={1}>
-                <Stack direction={'row'} alignItems={'center'} gap={1}>
+            <Stack direction="row" justifyContent="space-between" alignItems="center" flexGrow={1}>
+                <Stack direction="row" alignItems="center" gap={1}>
                     {bulkActions.map((action, i) => (
-                        <Tooltip
+                        <ScrollDismissTooltip
                             title={action.tooltip}
                             key={`${action.tooltip}-${i}`}
                             arrow={true}
@@ -327,11 +326,11 @@ export const RingDataGridToolbar: React.FC<RingDataGridToolbarProps> = (props): 
                             >
                                 {action.icon}
                             </IconButton>
-                        </Tooltip>
+                        </ScrollDismissTooltip>
                     ))}
                 </Stack>
-                <Stack direction={'row'} alignItems={'baseline'} gap={3}>
-                    <Stack direction={'row'} alignItems={'center'} gap={2}>
+                <Stack direction="row" alignItems="baseline" gap={3}>
+                    <Stack direction="row" alignItems="center" gap={2}>
                         <RowSelectionSummary selectedRowsCount={selectedRowsCount} maxRowsCount={maxRowsCount} />
                         <IconButton
                             onClick={(e): void => onBulkActionsClose?.(e)}
@@ -381,7 +380,6 @@ export const RingDataGridToolbar: React.FC<RingDataGridToolbarProps> = (props): 
             return (
                 <SelectChevronDown
                     data-testid={`${dataTestId}-sort-select`}
-                    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                     value={sortField!}
                     onChange={handleChangeSort}
                 >
@@ -432,8 +430,8 @@ export const RingDataGridToolbar: React.FC<RingDataGridToolbarProps> = (props): 
         );
 
         return (
-            <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'} flexGrow={1}>
-                <Stack direction={'row'} alignItems={'center'} gap={1}>
+            <Stack direction="row" justifyContent="space-between" alignItems="center" flexGrow={1}>
+                <Stack direction="row" alignItems="center" gap={1}>
                     {!dataViewState.isMobile && dataViewState.hasLeftSlot && dataViewState.showLeftSlotToggleButton && (
                         <IconButton
                             data-testid={`${dataTestId}-toggle-left-slot`}
@@ -447,12 +445,12 @@ export const RingDataGridToolbar: React.FC<RingDataGridToolbarProps> = (props): 
                             )}
                         </IconButton>
                     )}
-                    <Typography variant={'caption'}>
+                    <Typography variant="caption">
                         {labels?.results}: {totalRowCount || apiRef.current.getRowsCount()}
                     </Typography>
                 </Stack>
                 {sortableFields?.length && renderSortableFields()}
-                <Stack direction={'row'} gap={1}>
+                <Stack direction="row" gap={1}>
                     {autoRefresh && autoRefreshIcon}
                     {autoRefresh && refreshItems && <Divider orientation="vertical" flexItem={true} />}
                     {refreshItems && (
@@ -502,16 +500,16 @@ const RowSelectionSummary: React.FC<RowSelectionSummaryProps> = ({ selectedRowsC
         selectedRowsCount <= maxRowsCount ? (
             selectedRowsCount
         ) : (
-            <Tooltip title="Too many selected elements">
-                <Typography component="span" variant={'caption'} color="error" sx={{ fontWeight: 'bold' }}>
+            <ScrollDismissTooltip title="Too many selected elements">
+                <Typography component="span" variant="caption" color="error" sx={{ fontWeight: 'bold' }}>
                     {selectedRowsCount}
                 </Typography>
-            </Tooltip>
+            </ScrollDismissTooltip>
         );
     const denominator = maxRowsCount || '-';
 
     return (
-        <Typography variant={'caption'}>
+        <Typography variant="caption">
             {counter}/{denominator}
         </Typography>
     );

@@ -1,6 +1,5 @@
 import { fireEvent } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-
 import { enableDynamicLoading, loadLibrary, renderTree, setupMessage, TREES } from './renderTree.js';
 
 // Each state imports the whole library afresh, which takes several seconds on a cold or busy run.

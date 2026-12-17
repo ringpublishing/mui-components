@@ -3,7 +3,6 @@ import { vi, describe, it, expect } from 'vitest';
 import { ThemeProvider } from '@mui/material';
 import { Pencil } from 'lucide-react';
 import { render, fireEvent, RenderOptions, RenderResult, waitFor } from '@testing-library/react';
-
 import { getCreatedTheme, TreeView, TreeViewItem, TreeViewProps } from '../../../src/index.js';
 import { filterItems } from '../../../src/components/Organisms/TreeView/TreeView.js';
 

@@ -3,7 +3,6 @@ import { ThemeProvider } from '@mui/material';
 import { Settings2 } from 'lucide-react';
 import { fireEvent, render as testingLibraryRender, RenderResult, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-
 import { Autocomplete } from '../../../src/components/Molecules/Autocomplete/Autocomplete.js';
 import { getCreatedTheme } from '../../../src/index.js';
 

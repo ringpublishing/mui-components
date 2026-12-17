@@ -2,7 +2,6 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 're
 import { Box, ButtonBase, Chip, ChipProps, Stack, styled, Typography } from '@mui/material';
 import { X, ChevronUp } from 'lucide-react';
 import classNames from 'classnames';
-
 import { CommonComponentProps } from '../../../helpers/commonTypes.js';
 import { Action } from '../../../types.js';
 import { ActionBox } from '../../Molecules/ActionBox/ActionBox.js';
@@ -112,7 +111,7 @@ export function ChipsGroup(props: ChipsGroupProps): React.JSX.Element {
             return (
                 <>
                     {chipsNotVisible.map((chipProps, index) => (
-                        <Chip {...chipProps} size={'small'} key={`chip-expanded-${index}`} />
+                        <Chip {...chipProps} size="small" key={`chip-expanded-${index}`} />
                     ))}
 
                     {collapsable && (
@@ -133,11 +132,11 @@ export function ChipsGroup(props: ChipsGroupProps): React.JSX.Element {
             <Chip
                 label={counterLabel(others)}
                 data-testid={`${dataTestId}-expandable`}
-                size={'small'}
+                size="small"
                 onClick={handleExpand}
                 id="chips-button"
                 aria-haspopup="true"
-                variant={'outlined'}
+                variant="outlined"
                 sx={{
                     visibility: others === 0 ? 'hidden' : 'visible',
                 }}
@@ -160,8 +159,8 @@ export function ChipsGroup(props: ChipsGroupProps): React.JSX.Element {
                     label={counterLabel(others)}
                     id="chips-button"
                     aria-haspopup="true"
-                    size={'small'}
-                    variant={'outlined'}
+                    size="small"
+                    variant="outlined"
                     // ActionBox opens via its own native listener on the anchor, so
                     // stopping propagation here only shields the parent surface.
                     onClick={(event): void => event.stopPropagation()}
@@ -217,7 +216,7 @@ export function ChipsGroup(props: ChipsGroupProps): React.JSX.Element {
                     key={`chip-${index}`}
                     data-testid={`${dataTestId}-chip-${index}-${position}`}
                     sx={{ ...chipProps.sx, visibility, position }}
-                    size={'small'}
+                    size="small"
                     onDelete={chipProps.onDelete}
                 />
             );

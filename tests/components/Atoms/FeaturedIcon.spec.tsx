@@ -2,7 +2,6 @@ import React from 'react';
 import { describe, expect, it } from 'vitest';
 import { SvgIcon, ThemeProvider, alpha, createTheme, useTheme, type Theme } from '@mui/material';
 import { ImageOff, Sparkles, type LucideIcon } from 'lucide-react';
-
 import { FeaturedIcon, type FeaturedIconColor } from '../../../src/components/Atoms/FeaturedIcon/FeaturedIcon.js';
 import { RingLucideIcon } from '../../../src/helpers/RingLucideIcon.js';
 import { render, screen } from '../../test-utils/customRenderer.js';

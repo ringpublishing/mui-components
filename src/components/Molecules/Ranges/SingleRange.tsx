@@ -154,7 +154,7 @@ export function SingleRange(props: RangeProps): React.JSX.Element {
                                     handleChangeRange({ ...range, from }, 'from');
                                 }}
                             />
-                            <Typography variant={'h5'} sx={{ margin: '12px 8px 0px 8px' }}>
+                            <Typography variant="h5" sx={{ margin: '12px 8px 0px 8px' }}>
                                 -
                             </Typography>
                             <TextField
@@ -182,7 +182,7 @@ export function SingleRange(props: RangeProps): React.JSX.Element {
                     ) : (
                         <>
                             <TextField label={labels.fromInput} disabled={true} />
-                            <Typography variant={'h5'} sx={{ margin: '12px 8px 0px 8px' }}>
+                            <Typography variant="h5" sx={{ margin: '12px 8px 0px 8px' }}>
                                 -
                             </Typography>
                             <TextField label={labels.toInput} disabled={true} />
@@ -227,7 +227,7 @@ export function SingleRange(props: RangeProps): React.JSX.Element {
                                 </Select>
                                 {fromError && <FormHelperText error={true}>{errorLabels[fromError]}</FormHelperText>}
                             </FormControl>
-                            <Typography variant={'h5'} sx={{ margin: '12px 8px 0px 8px' }}>
+                            <Typography variant="h5" sx={{ margin: '12px 8px 0px 8px' }}>
                                 -
                             </Typography>
                             <FormControl>

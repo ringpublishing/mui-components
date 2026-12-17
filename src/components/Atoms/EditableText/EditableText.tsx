@@ -200,7 +200,9 @@ function EditableText(props: EditableTextProps): React.JSX.Element {
                     placeholder={restTextFieldProps.placeholder ?? placeholder}
                     autoFocus={true}
                     onChange={(e): void => {
-                        !isSubmitting && setEditedText(e.target.value);
+                        if (!isSubmitting) {
+                            setEditedText(e.target.value);
+                        }
                     }}
                     value={editedText}
                     sx={[

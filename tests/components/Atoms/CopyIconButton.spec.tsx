@@ -1,7 +1,6 @@
 import React, { createRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent } from '@testing-library/react';
-
 import { render } from '../../test-utils/customRenderer.js';
 import { CopyIconButton } from '../../../src/index.js';
 

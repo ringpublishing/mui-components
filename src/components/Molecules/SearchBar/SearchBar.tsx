@@ -1,7 +1,6 @@
 import React from 'react';
 import { Stack } from '@mui/material';
 import classNames from 'classnames';
-
 import { SearchBoxField, ControlledSearchBoxProps, UncontrolledSearchBoxProps } from '../SearchBox/SearchBox.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
 

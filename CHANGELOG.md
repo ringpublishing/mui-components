@@ -2,6 +2,32 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.2.0] - 2026-12-08
+
+### Added
+
+- [@rsarata]: `Comments2` — comments for a side panel: a composer, Edit and Delete, Resolve and Reopen, and a "Resolved (n)" section. Shows `comments`, or holds them itself from `initialComments`, then without Resolve and Reopen. Needs `@ringpublishing/mui-theme` 5.2.0 or later.
+- [@rsarata]: Types `Comments2Props` (also `UncontrolledComments2Props`), `ControlledComments2Props`, `AnyComments2Props`, `Comments2BaseProps`, `Comments2Labels`, `Comments2ActionsLabels`, `Comments2AriaLabels`, `Comments2CommentProps`, `Comments2CommentIdProp`, and `Comments2OnAddApi`, `Comments2OnAddType` and their `Update` and `Delete` counterparts.
+- [@rsarata]: `Accordion` — `slotProps.summary` takes the header's `ref` and `data-testid`; types `AccordionSlotProps` and `AccordionSummarySlotProps`.
+- [@wniemiec-rasp]: `Placeholder` — `density="compact"` fits a panel: 8 px between the icon and the texts, the description in `body2` and no margin around.
+- [@wniemiec-rasp]: `RingDataGrid` — `fitEmptyToPlaceholder` makes an empty grid that sizes to its content as tall as its placeholder, instead of two rows with a scrollbar.
+
+### Changed
+
+- [@szok]: Linted with ESLint 10 and `@ringieraxelspringer/eslint-config` 26; the library behaves as before.
+- [@wniemiec-rasp]: `Placeholder` — each variant shows a lucide icon on a large `FeaturedIcon` plate instead of an illustration; an element passed in `img` replaces it, and the placeholders are shorter. The illustration's alt text stays on a visually hidden image, and the plate has the test id `ring-placeholder[-<suffix>]-<variant>-icon`; DOM snapshots of these states need regenerating.
+- [@wniemiec-rasp]: Unit tests cover more rules of the components; the library behaves as before.
+
+### Deprecated
+
+- [@rsarata]: `Comments` and its types are `@deprecated`; use `Comments2` and the matching `Comments2*` types. `Comments` works as before; in 3.0 it is removed and `Comments2` is renamed to `Comments`.
+
+### Fixed
+
+- [@wniemiec-rasp]: `RingDataGrid` that grows when its last row goes shows the empty placeholder in full at once, instead of cut off with a scrollbar for a moment.
+- [@wniemiec-rasp]: `Tooltip` and the tooltips the components render, including the full text of a truncated `Typography` or `Autocomplete` option, close, calling `onClose`, when the page or a list holding their anchor scrolls, or when the mouse wheel turns over them; when a list scrolls, they fade out where they were. A tooltip whose `open` is controlled, as in `FeatureTooltip` and `CopyIconButton`, does not close on scroll.
+- [@wniemiec-rasp]: `Tooltip` — an `enterDelay` of its own also applies right after another tooltip closed, unless `enterNextDelay` is given.
+
 ## [2.1.3] - 2026-12-07
 
 ### Fixed

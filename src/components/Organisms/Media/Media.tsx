@@ -11,13 +11,10 @@ import {
     Stack,
     SxProps,
     Theme,
-    Tooltip,
     Typography,
 } from '@mui/material';
 import { decomposeColor, getContrastRatio } from '@mui/material/styles';
-
 import { FileMusic, Image, ImageOff, EllipsisVertical, Film, VideoOff, type LucideIcon } from 'lucide-react';
-
 import { CommonComponentProps, WithDataTestIdSuffix } from '../../../helpers/commonTypes.js';
 import { RingLucideIcon, resolvePaletteColor } from '../../../helpers/RingLucideIcon.js';
 import { Action, Image as MediaImage } from '../../../types.js';
@@ -29,6 +26,7 @@ import { ActionBox } from '../../Molecules/ActionBox/ActionBox.js';
 import { AspectRatio, AspectRatioOwnerStateProps } from '../../internal/AspectRatio.js';
 import { FeaturedIcon } from '../../Atoms/FeaturedIcon/FeaturedIcon.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
+import { ScrollDismissTooltip } from '../../../helpers/ScrollDismissTooltip.js';
 
 export interface MediaProps extends CommonComponentProps, AspectRatioOwnerStateProps {
     /**
@@ -750,8 +748,8 @@ function BottomTooltip(params: MediaBottomTooltipProps): React.JSX.Element {
     const { title, icon } = params;
 
     return (
-        <Tooltip title={title}>
+        <ScrollDismissTooltip title={title}>
             <IconButton disableRipple={true}>{icon}</IconButton>
-        </Tooltip>
+        </ScrollDismissTooltip>
     );
 }

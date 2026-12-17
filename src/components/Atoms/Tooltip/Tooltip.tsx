@@ -1,11 +1,11 @@
 import React from 'react';
 import classNames from 'classnames';
-import { Box, Tooltip as MuiTooltip, TooltipProps as MuiTooltipProps } from '@mui/material';
-
+import { Box, TooltipProps as MuiTooltipProps } from '@mui/material';
 import { CommonComponentProps } from '../../../helpers/commonTypes.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
 import { getCreatedTheme } from '../../../theme/index.js';
 import { Typography } from '../Typography/Typography.js';
+import { ScrollDismissTooltip } from '../../../helpers/ScrollDismissTooltip.js';
 
 // The tooltip surface is dark in both colour modes, so its muted text is read from the dark
 // palette instead of the active one, which lands grey-on-grey once the app switches to dark.
@@ -40,23 +40,24 @@ export function Tooltip(props: TooltipProps): React.JSX.Element {
     const dataTestId = useRingDataTestId('Tooltip', dataTestIdSuffix);
 
     return (
-        <MuiTooltip
+        <ScrollDismissTooltip
             data-testid={dataTestId}
             className={classNames('ring-tooltip', className)}
+            shouldWarnAboutDisabledButton={true}
             title={
                 // Prevents rendering broken Tooltip when title is undefined or is an empty string
                 title ? (
                     <Box>
-                        <Box display="flex" flexDirection="row" justifyContent={'space-between'} alignItems={'center'}>
-                            {typeof title === 'string' ? <Typography variant={'caption'}>{title}</Typography> : title}
+                        <Box display="flex" flexDirection="row" justifyContent="space-between" alignItems="center">
+                            {typeof title === 'string' ? <Typography variant="caption">{title}</Typography> : title}
                             {hint && (
-                                <Typography variant={'caption'} color={getMutedOnTooltip()} ml={0.5}>
+                                <Typography variant="caption" color={getMutedOnTooltip()} ml={0.5}>
                                     {hint}
                                 </Typography>
                             )}
                         </Box>
                         {subTitle && (
-                            <Typography variant={'caption'} color={getMutedOnTooltip()}>
+                            <Typography variant="caption" color={getMutedOnTooltip()}>
                                 {subTitle}
                             </Typography>
                         )}

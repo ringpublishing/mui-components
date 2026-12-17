@@ -3,7 +3,6 @@ import { AvatarGroup as MuiAvatarGroup, Box, type Theme, type TypographyVariant 
 import { visuallyHidden } from '@mui/utils';
 import { getStringColor } from '@ringpublishing/mui-theme';
 import classNames from 'classnames';
-
 import { CommonComponentProps } from '../../../helpers/commonTypes.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
 import { WithRootDataTestIdOverride, resolveRootDataTestId } from '../../../helpers/dataTestId.js';

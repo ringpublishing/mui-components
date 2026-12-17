@@ -1,5 +1,4 @@
 import { vi, describe, it, expect, beforeEach } from 'vitest';
-
 import { downloadImage } from '../../src/helpers/downloadImage.js';
 
 describe('downloadImage', () => {

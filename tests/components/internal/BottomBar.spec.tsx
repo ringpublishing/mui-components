@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, waitFor } from '@testing-library/react';
 import { GridRowSelectionModel } from '@mui/x-data-grid-pro';
-
 import { ThemeConfig } from '../../../src/index.js';
 import BottomBarContainer from '../../../src/components/internal/BottomBar/BottomBarContainer.js';
 import { BottomBarProvider, useBottomBarContext } from '../../../src/components/internal/BottomBar/BottomBarContext.js';

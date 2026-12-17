@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import React, { useEffect, useRef } from 'react';
 import { render } from '../test-utils/customRenderer.js';
-
 import { Alert } from '../../src/components/Atoms/Alert/Alert.js';
 import { Avatar } from '../../src/components/Atoms/Avatar/Avatar.js';
 import { AvatarGroup } from '../../src/components/Molecules/AvatarGroup/AvatarGroup.js';
@@ -13,6 +12,7 @@ import { Accordion } from '../../src/components/Molecules/Accordion/Accordion.js
 import { ActionBox } from '../../src/components/Molecules/ActionBox/ActionBox.js';
 import { Autocomplete } from '../../src/components/Molecules/Autocomplete/Autocomplete.js';
 import { ChipsGroup } from '../../src/components/Molecules/ChipsGroup/ChipsGroup.js';
+import { Comments2 } from '../../src/components/Organisms/Comments2/Comments2.js';
 import { Media } from '../../src/components/Organisms/Media/Media.js';
 import { Placeholder } from '../../src/components/Molecules/Placeholder/Placeholder.js';
 import { Ranges } from '../../src/components/Molecules/Ranges/Ranges.js';
@@ -89,6 +89,34 @@ const cases: Array<{ name: string; render: (dataTestIdSuffix?: string) => React.
         render: (s) => <Autocomplete options={[{ label: 'A', id: 1 }]} labels={{ title: 'T' }} dataTestIdSuffix={s} />,
     },
     { name: 'ChipsGroup', render: (s) => <ChipsGroup chips={[{ label: 'one' }]} dataTestIdSuffix={s} /> },
+    {
+        name: 'Comments2',
+        render: (s) => (
+            <Comments2
+                comments={[
+                    { id: 'a1', text: 'Open', creationTime: 'today', author: 'Jan Kowalski', isOwner: true },
+                    {
+                        id: 'b2',
+                        text: 'Done',
+                        creationTime: 'today',
+                        author: 'Ewa Lis',
+                        isOwner: false,
+                        isResolved: true,
+                    },
+                ]}
+                onAdd={(): void => undefined}
+                onUpdate={(): void => undefined}
+                onDelete={(): void => undefined}
+                onResolve={(): void => undefined}
+                onReopen={(): void => undefined}
+                dataTestIdSuffix={s}
+            />
+        ),
+    },
+    {
+        name: 'Comments2 (empty)',
+        render: (s) => <Comments2 onAdd={(): Promise<void> => Promise.resolve()} dataTestIdSuffix={s} />,
+    },
     {
         name: 'ContentList',
         render: (s) => <ContentList inputData={[{ header: 'H', children: <div>c</div> }]} dataTestIdSuffix={s} />,

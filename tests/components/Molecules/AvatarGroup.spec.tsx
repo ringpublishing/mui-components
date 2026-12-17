@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { getStringColor } from '@ringpublishing/mui-theme';
-
 import { Avatar } from '../../../src/components/Atoms/Avatar/Avatar.js';
 import { AvatarGroup } from '../../../src/components/Molecules/AvatarGroup/AvatarGroup.js';
 import { getCreatedTheme } from '../../../src/theme/theme.js';

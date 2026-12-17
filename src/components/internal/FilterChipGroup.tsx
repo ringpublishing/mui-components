@@ -46,7 +46,7 @@ export const FilterChipGroup = (props: FilterChipGroupProps): React.JSX.Element 
                 (chip) =>
                     ({
                         label: chip.value ? (
-                            <Stack direction="row" alignItems="center" display={'flex'} gap={'4px'}>
+                            <Stack direction="row" alignItems="center" display="flex" gap="4px">
                                 <Typography color="text.secondary">{chip.filter}:</Typography>
                                 <Typography noWrap={true}>{chip.value}</Typography>
                             </Stack>

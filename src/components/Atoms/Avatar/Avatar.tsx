@@ -2,7 +2,6 @@ import React, { useContext } from 'react';
 import { Avatar as MuiAvatar, type Theme, type TypographyVariant } from '@mui/material';
 import { getStringColor } from '@ringpublishing/mui-theme';
 import classNames from 'classnames';
-
 import { CommonComponentProps } from '../../../helpers/commonTypes.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
 import { WithRootDataTestIdOverride, resolveRootDataTestId } from '../../../helpers/dataTestId.js';

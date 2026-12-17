@@ -87,5 +87,5 @@ export const CommentContainer = ({
         );
     }
 
-    return <Card variant={'outlined'}>{children}</Card>;
+    return <Card variant="outlined">{children}</Card>;
 };

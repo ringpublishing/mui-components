@@ -2,7 +2,6 @@ import React from 'react';
 import { Paper, PaperProps } from '@mui/material';
 import { fireEvent, render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-
 import { Autocomplete } from '../../../src/index.js';
 import { ThemeConfig } from '../../../src/theme/internalTheme.js';
 

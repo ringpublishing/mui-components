@@ -1,5 +1,6 @@
 import React, { useRef, useLayoutEffect, useState } from 'react';
-import { Typography as MuiTypography, Tooltip, TypographyProps, TooltipProps } from '@mui/material';
+import { Typography as MuiTypography, TypographyProps, TooltipProps } from '@mui/material';
+import { ScrollDismissTooltip } from '../../../helpers/ScrollDismissTooltip.js';
 
 export interface OverflowTypographyProps extends TypographyProps {
     /**
@@ -72,9 +73,9 @@ export function OverflowTypography(props: OverflowTypographyProps): React.JSX.El
 
     if (showTooltip) {
         return (
-            <Tooltip title={tooltipTitle ?? children} {...tooltipProps}>
+            <ScrollDismissTooltip title={tooltipTitle ?? children} {...tooltipProps}>
                 {content}
-            </Tooltip>
+            </ScrollDismissTooltip>
         );
     }
 

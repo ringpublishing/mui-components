@@ -2,7 +2,6 @@ import React, { isValidElement, type ReactElement } from 'react';
 import { Box, alpha, type SxProps, type Theme } from '@mui/material';
 import classNames from 'classnames';
 import type { LucideIcon } from 'lucide-react';
-
 import { CommonComponentProps } from '../../../helpers/commonTypes.js';
 import { RingLucideIcon } from '../../../helpers/RingLucideIcon.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';

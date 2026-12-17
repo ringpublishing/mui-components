@@ -1,12 +1,39 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import type { Theme } from '@mui/material';
-import { render, screen } from '../../test-utils/customRenderer.js';
+import { act, fireEvent, render, screen, waitFor } from '../../test-utils/customRenderer.js';
 import { Typography } from '../../../src/components/Atoms/Typography/Typography.js';
 
 const styleOf = (text: string): CSSStyleDeclaration => getComputedStyle(screen.getByText(text));
 
 describe('Typography', () => {
     describe('with enableOverflow', () => {
+        // jsdom lays nothing out, so a text counts as cut only when its widths say so.
+        const cutText = (): void => {
+            vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(200);
+            vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(100);
+        };
+
+        afterEach(() => {
+            vi.restoreAllMocks();
+        });
+
+        it('closes the full-text tooltip of a cut text when a container holding it scrolls', async () => {
+            cutText();
+            render(
+                <div data-testid="list" style={{ height: 40, overflow: 'auto' }}>
+                    <Typography enableOverflow={true}>A text longer than its box</Typography>
+                </div>,
+            );
+            fireEvent.mouseOver(screen.getByText('A text longer than its box'));
+            await screen.findByRole('tooltip');
+
+            act(() => {
+                fireEvent.scroll(screen.getByTestId('list'));
+            });
+
+            await waitFor(() => expect(screen.queryByRole('tooltip')).toBeNull());
+        });
+
         it('applies an sx callback that reads the theme', () => {
             render(
                 <Typography

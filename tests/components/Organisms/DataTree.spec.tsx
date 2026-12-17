@@ -2,7 +2,6 @@ import { act } from 'react';
 import { vi, describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { ThemeProvider } from '@mui/material';
 import { render, fireEvent, waitFor, RenderOptions, RenderResult } from '@testing-library/react';
-
 import { getCreatedTheme, DataTree, DataTreeProps, DataTreeItem } from '../../../src/index.js';
 import { filterDataTreeItems } from '../../../src/components/Organisms/DataTree/DataTree.js';
 import { loadLibrary } from './treeDynamicLoading/renderTree.js';

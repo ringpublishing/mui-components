@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
-import { Box, IconButton, IconButtonProps, Tooltip } from '@mui/material';
+import { Box, IconButton, IconButtonProps } from '@mui/material';
 import { visuallyHidden } from '@mui/utils';
 import { Check, Copy } from 'lucide-react';
-
 import { CommonComponentProps } from '../../../helpers/commonTypes.js';
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
+import { ScrollDismissTooltip } from '../../../helpers/ScrollDismissTooltip.js';
 
 export interface CopyIconButtonProps
     extends
@@ -83,7 +83,7 @@ async function writeToClipboard(value: string, button: HTMLElement): Promise<voi
     // Next to the button, so a focus trap around it (Dialog, Drawer) lets the textarea keep focus.
     (button.parentElement ?? document.body).appendChild(textarea);
 
-    let copied = false;
+    let copied: boolean;
 
     try {
         textarea.focus({ preventScroll: true });
@@ -202,14 +202,14 @@ function CopyIconButtonWithoutRef(
     }
 
     return (
-        <Tooltip
+        <ScrollDismissTooltip
             title={label}
             open={hovered || copied}
             onOpen={(): void => setHovered(true)}
             onClose={(): void => setHovered(false)}
         >
             {button}
-        </Tooltip>
+        </ScrollDismissTooltip>
     );
 }
 

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import type { RingSideRailDrawerVariant } from '@ringpublishing/mui-theme';
-
 import { CommonComponentProps } from '../../../helpers/commonTypes.js';
 import { WithItemDataTestId } from '../../../helpers/dataTestId.js';
 

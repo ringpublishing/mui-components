@@ -5,7 +5,6 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { DndContext, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { SortableContext, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { Box, Theme, Typography } from '@mui/material';
-
 import { useRingDataTestId } from '../../../helpers/hooks/useRingDataTestId.js';
 import { SearchBox } from '../../Molecules/SearchBox/SearchBox.js';
 import { useTreePersistence } from '../../internal/tree/treeQueryClient.js';
@@ -305,7 +304,10 @@ function DataTreeDynamic(props: DataTreeProps): React.JSX.Element {
                     setDropLineUnderId(firstItem?.itemId || null);
                 } else {
                     const previousItemId = visibleItems[Math.max(item1Index, item2Index) - 1]?.itemId;
-                    previousItemId && previousItemId !== itemId && setDropLineUnderId(previousItemId);
+
+                    if (previousItemId && previousItemId !== itemId) {
+                        setDropLineUnderId(previousItemId);
+                    }
                 }
             } else if (collisionsWithOtherItems.length === 1) {
                 const itemIndex = visibleItems.findIndex((i) => i.itemId === collisionsWithOtherItems[0].id);
@@ -321,7 +323,11 @@ function DataTreeDynamic(props: DataTreeProps): React.JSX.Element {
                     }
                     default: {
                         const previousItemId = visibleItems[itemIndex - 1]?.itemId;
-                        previousItemId && previousItemId !== itemId && setDropLineUnderId(previousItemId);
+
+                        if (previousItemId && previousItemId !== itemId) {
+                            setDropLineUnderId(previousItemId);
+                        }
+
                         break;
                     }
                 }
@@ -379,7 +385,7 @@ function DataTreeDynamic(props: DataTreeProps): React.JSX.Element {
             >
                 {withSearch && (
                     <SearchBox
-                        defaultValue={''}
+                        defaultValue=""
                         searchFunc={(q): void => setQuery(q)}
                         debounceTime={searchDebounceTime}
                         sx={{ marginY: 1 }}
@@ -396,7 +402,7 @@ function DataTreeDynamic(props: DataTreeProps): React.JSX.Element {
                             marginY: 1,
                         }}
                     >
-                        <Typography variant={'caption'} width={`calc(${LABEL_COLUMN_BASE_WIDTH}px - ${NEST_INDENT}px)`}>
+                        <Typography variant="caption" width={`calc(${LABEL_COLUMN_BASE_WIDTH}px - ${NEST_INDENT}px)`}>
                             {itemsLabelColumnHeader}
                         </Typography>
                         <Box
@@ -407,7 +413,7 @@ function DataTreeDynamic(props: DataTreeProps): React.JSX.Element {
                             }}
                         >
                             {columns?.map((column) => (
-                                <Typography key={column.name} width={column.width} variant={'caption'}>
+                                <Typography key={column.name} width={column.width} variant="caption">
                                     {column.header}
                                 </Typography>
                             ))}
@@ -457,7 +463,11 @@ function DataTreeDynamic(props: DataTreeProps): React.JSX.Element {
                                     const destinationIndex = nextVisibleItemId
                                         ? getItemIndexById(nextVisibleItemId, items)
                                         : null;
-                                    destinationIndex && onDragAndDropEnd(sourceIndex, destinationIndex);
+
+                                    if (destinationIndex) {
+                                        onDragAndDropEnd(sourceIndex, destinationIndex);
+                                    }
+
                                     break;
                                 }
                             }
@@ -472,7 +482,7 @@ function DataTreeDynamic(props: DataTreeProps): React.JSX.Element {
                         {filteredItems.map((item, index) => (
                             <DataTreeItemDynamicComponent
                                 setExpandedItems={setExpandedItems}
-                                currentSelectedItem={''}
+                                currentSelectedItem=""
                                 order={[index]}
                                 key={item.itemId}
                                 {...item}

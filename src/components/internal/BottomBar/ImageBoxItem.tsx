@@ -1,11 +1,12 @@
 import React from 'react';
-import { Box, Tooltip } from '@mui/material';
+import { Box } from '@mui/material';
 import { GridRowId } from '@mui/x-data-grid';
 import { get } from 'lodash';
 import { X, Image } from 'lucide-react';
 import { FeaturedIcon } from '../../Atoms/FeaturedIcon/FeaturedIcon.js';
 import { tv } from '../../../helpers/typographyMode.js';
 import { mediaFrameFill } from '../../../helpers/mediaFrameFill.js';
+import { ScrollDismissTooltip } from '../../../helpers/ScrollDismissTooltip.js';
 
 interface RowData {
     id: GridRowId;
@@ -46,7 +47,7 @@ export function ImageBoxItem(props: ImageBoxItemProps): React.JSX.Element {
         typeof imageCandidate === 'string' && imageCandidate.trim().length > 0 ? imageCandidate : undefined;
 
     return (
-        <Tooltip key={`tooltip-${selectedRow.id}`} title={tooltip} placement="top" enterDelay={500}>
+        <ScrollDismissTooltip key={`tooltip-${selectedRow.id}`} title={tooltip} placement="top" enterDelay={500}>
             <Box
                 onClick={onClick ? (): void => onClick(selectedRow) : undefined}
                 sx={{
@@ -142,6 +143,6 @@ export function ImageBoxItem(props: ImageBoxItemProps): React.JSX.Element {
                     <X size="1em" />
                 </Box>
             </Box>
-        </Tooltip>
+        </ScrollDismissTooltip>
     );
 }

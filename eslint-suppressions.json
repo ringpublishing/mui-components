@@ -1,0 +1,162 @@
+{
+  "src/components/Molecules/ActionBox/ActionBox.tsx": {
+    "react-hooks/preserve-manual-memoization": {
+      "count": 1
+    },
+    "react-hooks/refs": {
+      "count": 1
+    }
+  },
+  "src/components/Molecules/Autocomplete/Autocomplete.tsx": {
+    "react-hooks/immutability": {
+      "count": 5
+    },
+    "react-hooks/refs": {
+      "count": 6
+    }
+  },
+  "src/components/Molecules/ChipsGroup/ChipsGroup.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/components/Molecules/FeatureTooltip/FeatureTooltip.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 2
+    }
+  },
+  "src/components/Organisms/Comments/CommentContainer.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/components/Organisms/Comments/CommentItem.tsx": {
+    "react-hooks/refs": {
+      "count": 1
+    }
+  },
+  "src/components/Organisms/Comments2/useFocusHandoff.ts": {
+    "react-hooks/immutability": {
+      "count": 1
+    }
+  },
+  "src/components/Organisms/Comments2/useResolveAnimation.ts": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/components/Organisms/ContentList/ContentList.tsx": {
+    "react-hooks/refs": {
+      "count": 1
+    }
+  },
+  "src/components/Organisms/DataGrid/RingDataGrid.tsx": {
+    "react-hooks/immutability": {
+      "count": 1
+    }
+  },
+  "src/components/Organisms/DataGrid/RingDataGridToolbar.tsx": {
+    "react-hooks/refs": {
+      "count": 2
+    },
+    "react-hooks/set-state-in-effect": {
+      "count": 3
+    }
+  },
+  "src/components/Organisms/DataTree/DataTree.tsx": {
+    "react-hooks/static-components": {
+      "count": 1
+    }
+  },
+  "src/components/Organisms/LightBox/LightBox.tsx": {
+    "react-hooks/preserve-manual-memoization": {
+      "count": 1
+    },
+    "react-hooks/refs": {
+      "count": 9
+    }
+  },
+  "src/components/Organisms/LightBox/LightBoxImage.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/components/Organisms/Media/Media.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/components/Organisms/MultimediaGrid/DataToolbar.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 4
+    }
+  },
+  "src/components/Organisms/MultimediaGrid/MultimediaGrid.tsx": {
+    "react-hooks/refs": {
+      "count": 17
+    }
+  },
+  "src/components/Organisms/MultimediaGrid/gridApi.tsx": {
+    "react-hooks/refs": {
+      "count": 1
+    }
+  },
+  "src/components/Organisms/MultimediaGrid/useVirtualRowsSync.tsx": {
+    "react-hooks/refs": {
+      "count": 1
+    }
+  },
+  "src/components/Organisms/SideRail/useSideRailState.ts": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/components/Organisms/SimpleTree/SimpleTree.tsx": {
+    "react-hooks/static-components": {
+      "count": 1
+    }
+  },
+  "src/components/Organisms/TreeView/CompactTreeView.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/components/Organisms/TreeView/DefaultTreeView.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/components/Organisms/TreeView/TreeViewItem.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/components/internal/BottomBar/BottomBar.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 2
+    }
+  },
+  "src/components/internal/SortableChips.tsx": {
+    "react-hooks/refs": {
+      "count": 1
+    },
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/components/internal/SortableItem.tsx": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/components/internal/tree/treeShared.ts": {
+    "react-hooks/set-state-in-effect": {
+      "count": 1
+    }
+  },
+  "src/helpers/hooks/useRingDataTestId.ts": {
+    "react-hooks/use-memo": {
+      "count": 1
+    }
+  }
+}
