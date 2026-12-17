@@ -7,6 +7,10 @@ import {
 } from '../lightBoxUtils.js';
 
 const DETAIL_PANEL_REPOSITION_DELAY = 350;
+// The panel's width is a 300ms CSS transition on real time, which a busy machine can stretch past the delay above.
+// The photo is placed again once the area has stopped resizing for this long, and the watching ends after the limit.
+const DETAIL_PANEL_SETTLE_DELAY = 100;
+const DETAIL_PANEL_OBSERVE_LIMIT = 3000;
 const MARGIN = 32;
 
 interface UseDetailPanelRepositionParams {
@@ -48,7 +52,7 @@ export function useDetailPanelReposition({
 
         setHasManuallyPanned(false);
 
-        const timeoutId = setTimeout(() => {
+        const reposition = (): void => {
             if (!containerRef.current || !imageDimensions) {
                 return;
             }
@@ -90,9 +94,28 @@ export function useDetailPanelReposition({
             );
 
             setImagePos(centeredPos);
-        }, DETAIL_PANEL_REPOSITION_DELAY);
+        };
 
-        return () => clearTimeout(timeoutId);
+        const timeoutId = setTimeout(reposition, DETAIL_PANEL_REPOSITION_DELAY);
+        let settleId: ReturnType<typeof setTimeout> | undefined;
+        let observer: ResizeObserver | undefined;
+
+        if (typeof ResizeObserver !== 'undefined') {
+            observer = new ResizeObserver(() => {
+                clearTimeout(settleId);
+                settleId = setTimeout(reposition, DETAIL_PANEL_SETTLE_DELAY);
+            });
+            observer.observe(containerRef.current);
+        }
+
+        const stopId = setTimeout(() => observer?.disconnect(), DETAIL_PANEL_OBSERVE_LIMIT);
+
+        return () => {
+            clearTimeout(timeoutId);
+            clearTimeout(settleId);
+            clearTimeout(stopId);
+            observer?.disconnect();
+        };
     }, [
         showDetail,
         containerRef,

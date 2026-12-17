@@ -2,6 +2,12 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.2.1] - 2026-12-17
+
+### Fixed
+
+- [@wniemiec-rasp]: `LightBox` — the photo is centred beside the detail panel also when the panel opens or closes slowly.
+
 ## [2.2.0] - 2026-12-08
 
 ### Added
